@@ -1362,3 +1362,5 @@ example (z : ℂ) : matrixAt Mochizuki.analyticE12 z 0 1 = 1 := by
 #print axioms Mochizuki.chartConnection_mul
 #print axioms Mochizuki.unipotentHolomorphic
 #print axioms Mochizuki.chartConnection_unipotentHolomorphic_gauge
+
+#print axioms Mochizuki.metricCompatible_constant_unitary_gauge

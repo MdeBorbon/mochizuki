@@ -3,7 +3,7 @@ module
 public import Mochizuki.Parabolic.VectorBundleSheaf
 public import Mochizuki.Parabolic.ChernChart
 public import Mathlib.Algebra.Polynomial.Derivative
-public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.LinearAlgebra.Matrix.Hermitian
 public import Mathlib.Tactic.NoncommRing
 public import Mathlib.Tactic.FinCases
 
@@ -276,6 +276,17 @@ theorem skewHermitian_conjugate
   simp only [Matrix.mul_add, Matrix.add_mul, Matrix.mul_zero, Matrix.zero_mul] at h
   simp only [Matrix.conjTranspose_mul, Matrix.conjTranspose_conjTranspose]
   simpa [Matrix.mul_assoc] using h
+
+/-- A constant unitary gauge preserves compatibility with the standard
+Hermitian metric. -/
+theorem metricCompatible_constant_unitary_gauge (D : ChartDerivation A)
+    (g : MatrixGauge r A) (Ω : Matrix (Fin r) (Fin r) A)
+    (hD : matrixDer D g.G = 0) (hunit : g.inv = g.G.conjTranspose)
+    (hΩ : SkewHermitian Ω) :
+    MetricCompatible D 1 (gaugeTransform D g Ω) := by
+  apply metricCompatible_identity
+  rw [gaugeTransform, hD, Matrix.zero_mul, zero_add, hunit]
+  exact skewHermitian_conjugate _ _ hΩ
 
 /-- Squared norm for the standard Hermitian metric on `ℂ^r`. -/
 def standardNormSq (v : Fin r → ℂ) : ℝ := ∑ i, Complex.normSq (v i)
