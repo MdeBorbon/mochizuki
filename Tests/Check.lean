@@ -974,3 +974,57 @@ example : Mochizuki.RankTwoChart.StandardMetricCompatible
 #print axioms Mochizuki.RankTwoChart.nablaWith_constantGauge_swap
 #print axioms Mochizuki.RankTwoChart.curvature_nonflat_swap_ne_zero
 #print axioms Mochizuki.RankTwoChart.flatFirst_swap_metric
+
+/-! Explicit graded cohomology models for P² and P¹ × P¹ (Plan C). -/
+
+open Mochizuki.Parabolic.ExplicitCohomology in
+example : p2Cup.cup 1 1 = 1 := by
+  simp [p2Cup]
+
+open Mochizuki.Parabolic.ExplicitCohomology in
+example : quadricCup.cup quadricBasisX quadricBasisY = 1 := by
+  simp [quadricCup, quadricBasisX, quadricBasisY]
+
+open Mochizuki.Parabolic.ExplicitCohomology in
+example : (p2LineInterface 1).evalB = (1 / 72 : ℝ) := p2LineInterface_evalB_one
+
+open Mochizuki.Parabolic.ExplicitCohomology in
+example : (quadricLineInterface 1 2).evalB = (5 / 6 : ℝ) :=
+  quadricLineInterface_evalB_12
+
+open Mochizuki.Parabolic.ExplicitCohomology in
+example : p2FlagChernDatum.B p2Cup = (1 / 72 : ℝ) := p2FlagChernDatum_B
+
+#print axioms Mochizuki.Parabolic.ExplicitCohomology.p2Mul_assoc
+#print axioms Mochizuki.Parabolic.ExplicitCohomology.p2H_cube_eq_zero
+#print axioms Mochizuki.Parabolic.ExplicitCohomology.quadricMul_assoc
+#print axioms Mochizuki.Parabolic.ExplicitCohomology.quadricX_sq
+#print axioms Mochizuki.Parabolic.ExplicitCohomology.quadricX_mul_Y
+#print axioms Mochizuki.Parabolic.ExplicitCohomology.p2Model
+#print axioms Mochizuki.Parabolic.ExplicitCohomology.quadricModel
+#print axioms Mochizuki.Parabolic.ExplicitCohomology.p2_intersection_nondegenerate
+#print axioms Mochizuki.Parabolic.ExplicitCohomology.quadric_intersection_nondegenerate
+#print axioms Mochizuki.Parabolic.ExplicitCohomology.p2LineCh2_eq_half_cup
+#print axioms Mochizuki.Parabolic.ExplicitCohomology.quadricLineCh2_eq_half_cup
+#print axioms Mochizuki.Parabolic.ExplicitCohomology.p2SplitCh2_eq_half_c1_sq_sub_c2
+#print axioms Mochizuki.Parabolic.ExplicitCohomology.quadricSplitCh2_eq_half_c1_sq_sub_c2
+#print axioms Mochizuki.Parabolic.ExplicitCohomology.p2LineInterface
+#print axioms Mochizuki.Parabolic.ExplicitCohomology.p2LineDatum_B_eq_half_C_sq
+#print axioms Mochizuki.Parabolic.ExplicitCohomology.p2LineInterface_evalB_one
+#print axioms Mochizuki.Parabolic.ExplicitCohomology.p2LineInterface_evalB_two
+#print axioms Mochizuki.Parabolic.ExplicitCohomology.p2_directSum_C
+#print axioms Mochizuki.Parabolic.ExplicitCohomology.p2_directSum_B
+#print axioms Mochizuki.Parabolic.ExplicitCohomology.quadricLineInterface
+#print axioms Mochizuki.Parabolic.ExplicitCohomology.quadricLineInterface_evalB_12
+#print axioms Mochizuki.Parabolic.ExplicitCohomology.quadricLineInterface_parabolicDegree_12
+#print axioms Mochizuki.Parabolic.ExplicitCohomology.quadricLawsDatum
+#print axioms Mochizuki.Parabolic.ExplicitCohomology.quadricLawsDatum_laws
+#print axioms Mochizuki.Parabolic.ExplicitCohomology.quadricLawsDatum_rankOne_B_eq_half_C_sq
+#print axioms Mochizuki.Parabolic.ExplicitCohomology.quadricLawsDatum_parC_shift
+#print axioms Mochizuki.Parabolic.ExplicitCohomology.quadricLawsDatum_evalB_12
+#print axioms Mochizuki.Parabolic.ExplicitCohomology.p2FlagChernDatum
+#print axioms Mochizuki.Parabolic.ExplicitCohomology.p2FlagChernDatum_C
+#print axioms Mochizuki.Parabolic.ExplicitCohomology.p2FlagChernDatum_pairInner_zero_one
+#print axioms Mochizuki.Parabolic.ExplicitCohomology.p2FlagChernDatum_orderedPairClassSum
+#print axioms Mochizuki.Parabolic.ExplicitCohomology.p2FlagChernDatum_B
+#print axioms Mochizuki.Parabolic.ExplicitCohomology.p2FlagChernDatum_B_eq_half_C_sq
