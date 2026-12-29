@@ -3,6 +3,7 @@ module
 public import Mochizuki.Parabolic.Flag
 public import Mochizuki.Parabolic.DoubleGrade
 public import Mathlib.LinearAlgebra.Quotient.Basic
+public import Mochizuki.Parabolic.ChernRankAdapter
 
 /-!
 Induced flags on a submodule and on a quotient of the ambient fibre.
@@ -329,6 +330,60 @@ theorem gradedRank_comapSubmodule_add_quotient (F : Flag V) (S : Submodule ℂ V
   have hil : iL ≤ iS := Submodule.finrank_mono (inf_le_inf_right S (F.lower_le t))
   change (iS - iL) + ((sF - iS) - (lF - iL)) = Flag.gradedRank F t
   omega
+
+/-- Weighted rank sums are additive in the exact sequence
+`0 → F|_S → F → F/S → 0`. -/
+theorem weightedRankSum_comapSubmodule_add_quotient {M : Type*}
+    [AddCommGroup M] [Module ℝ M]
+    (F : Flag V) (S : Submodule ℂ V) (x : ℝ → M) :
+    (F.comapSubmodule S).weightedRankSum x + (F.quotient S).weightedRankSum x =
+      F.weightedRankSum x := by
+  unfold Flag.weightedRankSum
+  rw [Flag.comapSubmodule_levels, Flag.quotient_levels]
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro a _
+  have hr := gradedRank_comapSubmodule_add_quotient F S a
+  have hq : ((Flag.gradedRank (F.comapSubmodule S) a : ℝ) +
+      (Flag.gradedRank (F.quotient S) a : ℝ)) =
+      (Flag.gradedRank F a : ℝ) := by
+    exact_mod_cast hr
+  calc
+    (a * (Flag.gradedRank (F.comapSubmodule S) a : ℝ)) • x a +
+        (a * (Flag.gradedRank (F.quotient S) a : ℝ)) • x a =
+        (a * ((Flag.gradedRank (F.comapSubmodule S) a : ℝ) +
+          (Flag.gradedRank (F.quotient S) a : ℝ))) • x a := by
+      rw [← add_smul]
+      congr 1
+      ring
+    _ = (a * (Flag.gradedRank F a : ℝ)) • x a := by rw [hq]
+
+/-- Quadratic weighted rank sums are additive in the exact sequence. -/
+theorem weightedSqRankSum_comapSubmodule_add_quotient {M : Type*}
+    [AddCommGroup M] [Module ℝ M]
+    (F : Flag V) (S : Submodule ℂ V) (x : ℝ → M) :
+    (F.comapSubmodule S).weightedSqRankSum x +
+        (F.quotient S).weightedSqRankSum x =
+      F.weightedSqRankSum x := by
+  unfold Flag.weightedSqRankSum
+  rw [Flag.comapSubmodule_levels, Flag.quotient_levels]
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro a _
+  have hr := gradedRank_comapSubmodule_add_quotient F S a
+  have hq : ((Flag.gradedRank (F.comapSubmodule S) a : ℝ) +
+      (Flag.gradedRank (F.quotient S) a : ℝ)) =
+      (Flag.gradedRank F a : ℝ) := by
+    exact_mod_cast hr
+  calc
+    (a ^ 2 * (Flag.gradedRank (F.comapSubmodule S) a : ℝ)) • x a +
+        (a ^ 2 * (Flag.gradedRank (F.quotient S) a : ℝ)) • x a =
+        (a ^ 2 * ((Flag.gradedRank (F.comapSubmodule S) a : ℝ) +
+          (Flag.gradedRank (F.quotient S) a : ℝ))) • x a := by
+      rw [← add_smul]
+      congr 1
+      ring
+    _ = (a ^ 2 * (Flag.gradedRank F a : ℝ)) • x a := by rw [hq]
 
 end FiniteDimensional
 

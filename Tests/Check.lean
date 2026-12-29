@@ -662,6 +662,8 @@ end VectorBundleChecks
 #print axioms Mochizuki.Flag.map_subtype_comap_eq_inf
 #print axioms Mochizuki.comapSubmodule_gradedRank_eq
 #print axioms Mochizuki.gradedRank_comapSubmodule_add_quotient
+#print axioms Mochizuki.weightedRankSum_comapSubmodule_add_quotient
+#print axioms Mochizuki.weightedSqRankSum_comapSubmodule_add_quotient
 
 /-! Unitary invariance of curvature norms and primitive forms (Plan F). -/
 
