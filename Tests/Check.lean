@@ -716,3 +716,9 @@ end VectorBundleChecks
 #print axioms Mochizuki.mul_two_rpow_neg_le_iff
 #print axioms Mochizuki.bidiscWeightedSectionGrowth_iff_bidiscGrowthBoundAtZero
 #print axioms Mochizuki.bidiscWeightedSectionGrowth_iff_factor
+
+/-! Two-component rank-one boundary packaging (Plan D). -/
+
+#print axioms Mochizuki.twoComponent_lattice_and_connection
+#print axioms Mochizuki.twoComponent_residuePair_shift
+#print axioms Mochizuki.twoComponent_lattice_and_connection_zero_weight
