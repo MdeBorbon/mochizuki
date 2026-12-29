@@ -1217,3 +1217,18 @@ example : Mochizuki.Blowup.coordinateJacobian Mochizuki.Blowup.chartUBlowdown (0
 #print axioms Mochizuki.Blowup.coordinateJacobian_glue
 #print axioms Mochizuki.Blowup.coordinateJacobian_chartUBlowdown_eq_zero_iff
 #print axioms Mochizuki.Blowup.fderiv_chartUBlowdown_injective_of_ne_zero
+
+/-! Local integrability of rank-one singular power metrics (Plan E singular metrics). -/
+
+example : Measurable (fun z : ℂ => Mochizuki.rankOneMetric (1 / 2 : ℝ) z) :=
+  Mochizuki.measurable_rankOneMetric (1 / 2)
+
+example : MeasureTheory.IntegrableOn (fun z : ℂ => Mochizuki.rankOneMetric (1 / 2 : ℝ) z)
+    (Metric.ball (0 : ℂ) 1) MeasureTheory.volume :=
+  Mochizuki.integrableOn_ball_rankOneMetric_of_lt_one (by norm_num) 1
+
+#print axioms Mochizuki.measurable_rankOneMetric
+#print axioms Mochizuki.locallyIntegrable_rankOneMetric_of_lt_one
+#print axioms Mochizuki.integrableOn_closedBall_rankOneMetric_of_lt_one
+#print axioms Mochizuki.integrableOn_ball_rankOneMetric_of_lt_one
+#print axioms Mochizuki.integrableAt_rankOneMetric_of_lt_one
