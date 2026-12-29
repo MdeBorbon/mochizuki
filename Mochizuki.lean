@@ -7,3 +7,5 @@ public import Mochizuki.Parabolic.GradedMap
 public import Mochizuki.Parabolic.DoubleGrade
 public import Mochizuki.Parabolic.Removable
 public import Mochizuki.Parabolic.AdaptedBasis
+public import Mochizuki.Parabolic.GradedMapRank
+public import Mochizuki.Parabolic.LatticeOrderCut

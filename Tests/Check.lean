@@ -228,3 +228,8 @@ noncomputable example {a : ℝ} (ha : 0 < a) :
 #print axioms Mochizuki.basis_quotientSpanEquiv_spanDiff
 #print axioms Mochizuki.Flag.doubleGrEquivSpanExact
 #print axioms Mochizuki.Flag.doubleRank_eq_finrank_adapted
+
+#print axioms Mochizuki.Flag.activeLevels_eq_of_gradedEquivBetween
+#print axioms Mochizuki.Flag.sum_gradedRank_activeLevels
+#print axioms Mochizuki.cutWeight_add_one
+#print axioms Mochizuki.cutSpectrum_idempotent

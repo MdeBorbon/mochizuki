@@ -29,6 +29,8 @@ Remaining in Plan A: a finite-family version on a stratum and general double ran
 
 New module [AdaptedBasis.lean](Mochizuki/Parabolic/AdaptedBasis.lean) supplies the common-adapted-basis computation of double graded pieces: `Flag.IsAdaptedBasis`, `Flag.lower_eq_span_of_isAdaptedBasis`, `Flag.doubleStep_eq_span_of_isAdaptedBasis`, `Flag.doubleLower_eq_span_of_isAdaptedBasis`, `Flag.doubleGrEquivSpanExact`, `Flag.doubleRank_eq_finrank_adapted`, the general basis quotient lemma `basis_quotientSpanEquiv_spanDiff`, and `Flag.twoStep_isAdaptedBasis`. Tests instantiate the two-step flag on `ℂ²` with the standard basis.
 
+New modules [GradedMapRank.lean](Mochizuki/Parabolic/GradedMapRank.lean) and [LatticeOrderCut.lean](Mochizuki/Parabolic/LatticeOrderCut.lean) add `Flag.PreservesBetween`, `Flag.gradedMapBetween`, `Flag.gradedEquivBetween`, `Flag.activeLevels`, `Flag.gradedRank_eq_zero_of_not_mem_levels`, `Flag.sum_gradedRank_activeLevels`, `Flag.activeLevels_eq_of_gradedEquivBetween`, `Flag.insertLevel`, and the cut normalization `cutWeight`, `cutSpectrum`, `cutWeight_add_one`, `cutSpectrum_idempotent`. Axioms remain standard only.
+
 ## Single-variable boundary lemma (Plan D, first item)
 
 The Ultramath swarm produced a complete sorry-free proof, independently re-elaborated and accepted, now integrated in [Removable.lean](Mochizuki/Parabolic/Removable.lean):
