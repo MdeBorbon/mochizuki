@@ -629,3 +629,10 @@ end VectorBundleChecks
 #print axioms Mochizuki.scalePullback_residue
 #print axioms Mochizuki.scalePullback_differentiable
 #print axioms Mochizuki.unitPullback_differentiable
+
+/-! Multi-index growth lattice periodicity (Plan C). -/
+
+#print axioms Mochizuki.coordinateMonomial_ne_zero
+#print axioms Mochizuki.finGrowthBoundAtZero_coordinateMonomial_mul_iff
+#print axioms Mochizuki.multiWeightedSectionGrowth_monomial_shift
+#print axioms Mochizuki.multiLatticeFactor_monomial_shift
