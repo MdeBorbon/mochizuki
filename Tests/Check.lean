@@ -881,3 +881,21 @@ example : Mochizuki.Parabolic.GlobalCohomology.surfaceInterface.parabolicDegree
 #print axioms Mochizuki.Parabolic.GlobalCohomology.ChernLawsRealization.concrete_parB
 #print axioms Mochizuki.Parabolic.GlobalCohomology.ChernLawsRealization.concrete_parDegP
 #print axioms Mochizuki.Parabolic.GlobalCohomology.ChernLawsRealization.concrete_parB_ne_zero
+
+/-! Projective-line Cartier divisor line bundles (Plan B/C). -/
+
+example : projLineSections 1 =
+    (originProjectiveLineCartierData 1).projCartierSections :=
+  projLineSections_one_eq_originCartier
+
+example : (projLineMonomialSection 2 ⟨0, by omega⟩).1 ∈
+    (originProjectiveLineCartierData 2).projCartierSections :=
+  projLineMonomialSection_mem_cartier 2 ⟨0, by omega⟩
+
+#print axioms Mochizuki.ProjectiveLineCartierData.projCartierSections
+#print axioms Mochizuki.ProjectiveLineCartierData.projCartierSections_apply
+#print axioms Mochizuki.originProjectiveLineCartierData
+#print axioms Mochizuki.projLineSections_natCast_eq_cartier
+#print axioms Mochizuki.projLineSections_one_eq_originCartier
+#print axioms Mochizuki.projLineMonomialSection_mem_cartier
+#print axioms Mochizuki.projLineLinearSection_mem_originCartier

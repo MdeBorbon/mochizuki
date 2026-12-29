@@ -55,3 +55,4 @@ public import Mochizuki.Parabolic.MultiVariableRemovable
 public import Mochizuki.Parabolic.MultiIndexLattice
 public import Mochizuki.Parabolic.CartierDivisor
 public import Mochizuki.Parabolic.GlobalCohomology
+public import Mochizuki.Parabolic.ProjectiveLineCartier
