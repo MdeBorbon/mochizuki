@@ -18,3 +18,4 @@ public import Mochizuki.Parabolic.GrowthLattice
 public import Mochizuki.Parabolic.ChernChart
 public import Mochizuki.Parabolic.ChernLaws
 public import Mochizuki.Parabolic.ChernRankAdapter
+public import Mochizuki.Parabolic.SurfaceEnergyIntegral

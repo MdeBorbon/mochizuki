@@ -345,3 +345,7 @@ example : chernCoeff (fun _ : ℂ => (1 : ℝ)) Complex.I = 0 := by
 #print axioms Mochizuki.Flag.prod_doubleRank
 #print axioms Mochizuki.Flag.prod_weightedRankSum
 #print axioms Mochizuki.Flag.prod_weightedSqRankSum
+
+
+#print axioms Mochizuki.primitiveForm_eq_zero_of_integral_energy_eq_zero
+#print axioms Mochizuki.primitiveForm_traceTopCoeff_eq_zero_of_integral_energy_eq_zero
