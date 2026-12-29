@@ -703,3 +703,9 @@ end VectorBundleChecks
 #print axioms Mochizuki.doubleCauchyTransform_eq_of_scalar_formulas
 #print axioms Mochizuki.exists_joint_factor_mixed
 #print axioms Mochizuki.exists_joint_factor_punctured_bidisc
+
+/-! Two-variable boundary bridge to the exact Plan D predicates. -/
+
+#print axioms Mochizuki.MultiVariableTests.hasBidiscHolomorphicFactorAtZero_of_bidiscGrowthBoundAtZero
+#print axioms Mochizuki.MultiVariableTests.bidiscGrowthBoundAtZero_of_hasBidiscHolomorphicFactorAtZero
+#print axioms Mochizuki.MultiVariableTests.bidiscGrowthBoundAtZero_iff_hasBidiscHolomorphicFactorAtZero
