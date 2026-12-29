@@ -732,3 +732,17 @@ end VectorBundleChecks
 
 #print axioms Mochizuki.uniformPuncturedGrowth_of_holomorphicOnBall_of_nonpos
 #print axioms Mochizuki.uniformPuncturedGrowth_inter_holomorphic_iff
+
+/-! Plan E trace normalization and scalar Poisson reduction. -/
+
+#print axioms Mochizuki.ScalarContraction
+#print axioms Mochizuki.SolvesTracePoisson
+#print axioms Mochizuki.trace_correctedContraction_of_solvesTracePoisson
+#print axioms Mochizuki.traceFree_correctedContraction
+#print axioms Mochizuki.laplacian_eq_real_of_solvesTracePoisson
+#print axioms Mochizuki.integral_real_trace_eq_of_solvesTracePoisson
+#print axioms Mochizuki.scaledMetric_bounds_of_boundedScalar
+#print axioms Mochizuki.polynomialScalarContraction
+#print axioms Mochizuki.realPolynomial_rankOne_solvesTracePoisson
+#print axioms Mochizuki.realPolynomial_rankOne_correctedContraction
+#print axioms Mochizuki.unitInterval_scaledMetric_bounds

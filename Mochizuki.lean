@@ -13,6 +13,7 @@ public import Mochizuki.Parabolic.AdaptedBasis
 public import Mochizuki.Parabolic.GradedMapRank
 public import Mochizuki.Parabolic.LatticeOrderCut
 public import Mochizuki.Parabolic.SurfaceEnergy
+public import Mochizuki.Parabolic.TraceNormalization
 public import Mochizuki.Parabolic.UnitaryCurvature
 public import Mochizuki.Parabolic.MultiGrade
 public import Mochizuki.Parabolic.MeasureEnergy
