@@ -46,7 +46,7 @@ The Ultramath swarm produced a complete sorry-free proof, independently re-elabo
 * `growthBoundAtZero_iff_littleOGrowthBoundAtZero`: equivalence of the quantified big-O and little-o families.
 * `hasHolomorphicFactor_iff_hasAnalyticFactor`, `growthBound_iff_hasAnalyticFactor`, `holomorphicOnPuncturedAtZero_zpow`, `growthBoundAtZero_zpow_of_le`, `hasHolomorphicFactorAtZero_zpow_intCast`, `growthBoundAtZero_update_zero`, and `hasHolomorphicFactorAtZero_update_zero`.
 
-The build and `scripts/check.sh` pass; axioms for the main equivalences and update tests contain only `propext`, `Classical.choice`, `Quot.sound`. Tests cover `q = 1, 0, -1, -2, 1/2`, forward directions at `-2` and `1/2`, and changing `f 0`.
+The build and `scripts/check.sh` pass; axioms for the main equivalences and update tests contain only `propext`, `Classical.choice`, `Quot.sound`. Tests cover `q = 1, 0, -1, -2, 1/2`, forward directions at `-2` and `1/2`, and changing `f 0`. New module [GrowthLattice.lean](Mochizuki/Parabolic/GrowthLattice.lean) translates the boundary weighted bound `|f| |z|^{-α} ≤ Cε |z|^{-b-ε}` into `GrowthBoundAtZero f (α-b)` and proves `weightedSectionGrowth_iff_hasHolomorphicFactor` and `weightedSectionGrowth_hasHolomorphicFactor`, giving the lattice monomial `z ^ latticeOrder α b` in a one-variable unitary frame.
 
 ## First assignment
 

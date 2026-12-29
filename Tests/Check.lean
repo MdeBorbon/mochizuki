@@ -303,3 +303,10 @@ noncomputable example {a : ℝ} (ha : 0 < a) :
 #print axioms Mochizuki.Flag.sum_doubleRank_right
 #print axioms Mochizuki.Flag.sum_doubleRank_total
 #print axioms Mochizuki.orderedPairCoeff_eq_two_mul_unordered
+
+
+/-! One-variable growth lattice (Plan D). -/
+
+#print axioms Mochizuki.weightedSectionGrowth_iff_growthBoundAtZero
+#print axioms Mochizuki.weightedSectionGrowth_iff_hasHolomorphicFactor
+#print axioms Mochizuki.weightedSectionGrowth_hasHolomorphicFactor

@@ -14,3 +14,4 @@ public import Mochizuki.Parabolic.MultiGrade
 public import Mochizuki.Parabolic.MeasureEnergy
 public import Mochizuki.Parabolic.ChernData
 public import Mochizuki.Parabolic.RankCombinatorics
+public import Mochizuki.Parabolic.GrowthLattice
