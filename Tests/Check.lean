@@ -424,3 +424,74 @@ example (z : ((Set.univ ∪ Set.univ : Set ℂ) : Set ℂ)) :
 
 #print axioms Mochizuki.rankOne_growth_lattice_iff
 #print axioms Mochizuki.rankOne_lattice_and_connection
+
+/-! Local-to-global gluing for parameterized z-factorizations (Plan D). -/
+
+namespace GluingChecks
+
+open Set Metric Filter Topology
+open scoped Topology
+open Mochizuki.MultiVariableRemovable
+
+private def testG : ℂ × ℂ → ℂ := fun p => p.2 + 1
+
+private noncomputable def testF : ℂ × ℂ → ℂ := fun p => p.1 ^ (3 : ℤ) * testG p
+
+private lemma testG_differentiableOn (ρ : ℝ) (U : Set ℂ) :
+    DifferentiableOn ℂ testG (zDiscProd ρ U) := by
+  have h1 : DifferentiableOn ℂ (fun p : ℂ × ℂ => p.2) (zDiscProd ρ U) :=
+    differentiableOn_snd (𝕜 := ℂ) (E := ℂ) (F := ℂ) (s := zDiscProd ρ U)
+  have h2 : DifferentiableOn ℂ (fun _ : ℂ × ℂ => (1 : ℂ)) (zDiscProd ρ U) :=
+    differentiableOn_const (𝕜 := ℂ) (E := ℂ × ℂ) (F := ℂ)
+      (s := zDiscProd ρ U) (1 : ℂ)
+  exact h1.add h2
+
+private noncomputable def testD1 : LocalFactor testF 3 1 (Metric.ball (0 : ℂ) 1) where
+  g := testG
+  pos_radius := by norm_num
+  isOpen_param := Metric.isOpen_ball
+  holo := testG_differentiableOn 1 _
+  eq_on_punctured := by
+    intro z w hz hz0 hw
+    rfl
+
+private noncomputable def testD2 : LocalFactor testF 3 2 (Metric.ball (0 : ℂ) 2) where
+  g := testG
+  pos_radius := by norm_num
+  isOpen_param := Metric.isOpen_ball
+  holo := testG_differentiableOn 2 _
+  eq_on_punctured := by
+    intro z w hz hz0 hw
+    rfl
+
+example : testD1.g ((0 : ℂ), (1 / 2 : ℂ)) = testD2.g ((0 : ℂ), (1 / 2 : ℂ)) := by
+  apply testD1.compat testD2
+  all_goals norm_num [Metric.mem_ball]
+
+private noncomputable def testDUniv : LocalFactor testF 3 1 (univ : Set ℂ) where
+  g := testG
+  pos_radius := by norm_num
+  isOpen_param := isOpen_univ
+  holo := testG_differentiableOn 1 _
+  eq_on_punctured := by intro z w hz hz0 hw; rfl
+
+example :
+    ∃ ρ > 0, ∃ V : Set ℂ, IsOpen V ∧
+      Metric.closedBall (0 : ℂ) (1 / 2) ⊆ V ∧ V ⊆ (univ : Set ℂ) ∧
+      ∃ g : ℂ × ℂ → ℂ,
+        DifferentiableOn ℂ g (zDiscProd ρ V) ∧
+        ∀ z ∈ Metric.ball (0 : ℂ) ρ, z ≠ 0 → ∀ w ∈ V,
+          testF (z, w) = z ^ (3 : ℤ) * g (z, w) := by
+  refine exists_uniform_glue_on_compact (f := testF) (N := 3) (Ω := univ)
+    (K := Metric.closedBall (0 : ℂ) (1 / 2)) (isCompact_closedBall _ _) (by simp) ?_
+  intro w _
+  exact ⟨⟨1, univ, testDUniv, by simp, by intro x _; simp⟩⟩
+
+end GluingChecks
+
+#print axioms Mochizuki.MultiVariableRemovable.LocalFactor.compat
+#print axioms Mochizuki.MultiVariableRemovable.glueFamily_differentiableOn
+#print axioms Mochizuki.MultiVariableRemovable.eq_glueFamily_on_domain
+#print axioms Mochizuki.MultiVariableRemovable.exists_global_glue_of_local_common_radius
+#print axioms Mochizuki.MultiVariableRemovable.exists_uniform_glue_of_compact
+#print axioms Mochizuki.MultiVariableRemovable.exists_uniform_glue_on_compact
