@@ -31,3 +31,4 @@ public import Mochizuki.Parabolic.BidiscGrowth
 public import Mochizuki.Parabolic.RankOneBoundary
 public import Mochizuki.Parabolic.GluingFactor
 public import Mochizuki.Parabolic.GrowthQuantifiers
+public import Mochizuki.Parabolic.CoordinateIteration

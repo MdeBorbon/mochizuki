@@ -597,3 +597,18 @@ end VectorBundleChecks
 #print axioms Mochizuki.MatrixFrameChange.scalar
 #print axioms Mochizuki.MatrixFrameChange.toLinearEquiv_apply
 #print axioms Mochizuki.MatrixFrameChange.toLinearEquiv_trans
+
+/-! Finite-coordinate monomial algebra and factor iteration (Plan D). -/
+
+#print axioms Mochizuki.norm_coordinateMonomial
+#print axioms Mochizuki.differentiableAt_coordinateMonomial
+#print axioms Mochizuki.differentiableOn_coordinateMonomial_puncturedPolyball
+#print axioms Mochizuki.finGrowthBoundAtZero_coordinateMonomial_of_le
+#print axioms Mochizuki.hasFinHolomorphicFactorAtZero_coordinateMonomial
+#print axioms Mochizuki.factor_cons
+#print axioms Mochizuki.factor_cons_ceil
+#print axioms Mochizuki.factor_two
+#print axioms Mochizuki.finGrowthBoundAtZero_updateCoordinateAxes
+#print axioms Mochizuki.hasFinHolomorphicFactorAtZero_updateCoordinateAxes
+#print axioms Mochizuki.negative_coordinateMonomial_growth
+#print axioms Mochizuki.fractional_coordinateMonomial_factor
