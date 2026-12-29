@@ -2,7 +2,7 @@
 
 ## Current verified status (latest checkpoint)
 
-The latest code checkpoint is commit `4ebed6b37fd93af031d5299a63ca10704d2b9cd5` (the following NEXT.md documentation commit is separate). The Lean 4.37 build and `bash scripts/check.sh` pass. All audited declarations in [Tests/Check.lean](Tests/Check.lean) report only `propext`, `Classical.choice`, and `Quot.sound`, with no `sorry`, custom axioms, or hidden assumptions.
+The latest code checkpoint is commit `5f7ac76365e7b5a111217558e4f01fb7ea0f30a1` (the following NEXT.md documentation commit is separate). The global-geometry swarm `smy8ueqxr` ended solved with seven accepted member submissions and several rescued abandoned-member modules. The Lean 4.37 build and `bash scripts/check.sh` pass. All audited declarations in [Tests/Check.lean](Tests/Check.lean) report only `propext`, `Classical.choice`, and `Quot.sound`, with no `sorry`, custom axioms, or hidden assumptions.
 
 Verified at this checkpoint:
 
