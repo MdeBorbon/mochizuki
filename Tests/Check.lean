@@ -1232,3 +1232,16 @@ example : MeasureTheory.IntegrableOn (fun z : ℂ => Mochizuki.rankOneMetric (1 
 #print axioms Mochizuki.integrableOn_closedBall_rankOneMetric_of_lt_one
 #print axioms Mochizuki.integrableOn_ball_rankOneMetric_of_lt_one
 #print axioms Mochizuki.integrableAt_rankOneMetric_of_lt_one
+
+example : MeasureTheory.IntegrableOn
+    (fun p : ℂ × ℂ => Mochizuki.productInitialMetric (1 / 2 : ℝ) (1 / 3 : ℝ) p)
+    (Metric.ball (0 : ℂ × ℂ) 1) MeasureTheory.volume :=
+  Mochizuki.integrableOn_ball_productInitialMetric_of_lt_one (by norm_num) (by norm_num) 1
+
+example : MeasureTheory.LocallyIntegrable
+    (fun p : ℂ × ℂ => Mochizuki.productInitialMetric (1 / 2 : ℝ) (1 / 3 : ℝ) p)
+    MeasureTheory.volume :=
+  Mochizuki.locallyIntegrable_productInitialMetric_of_lt_one (by norm_num) (by norm_num)
+
+#print axioms Mochizuki.integrableOn_ball_productInitialMetric_of_lt_one
+#print axioms Mochizuki.locallyIntegrable_productInitialMetric_of_lt_one

@@ -3,6 +3,8 @@ module
 public import Mochizuki.Parabolic.InitialSingularMetric
 public import Mathlib.Analysis.SpecialFunctions.Pow.Integral
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 
 /-!
 Local integrability of the rank-one singular power metric on `ℂ`.
@@ -82,6 +84,43 @@ theorem integrableOn_ball_rankOneMetric_of_lt_one {a : ℝ} (ha : a < 1)
 theorem integrableAt_rankOneMetric_of_lt_one {a : ℝ} (ha : a < 1) (z : ℂ) :
     IntegrableAtFilter (fun w : ℂ => rankOneMetric a w) (𝓝 z) volume :=
   locallyIntegrable_rankOneMetric_of_lt_one ha z
+
+/-- Local integrability of the two-factor product metric in the split surface
+chart: if both weights are `< 1`, the product `rankOneMetric a₁ z₁ *
+rankOneMetric a₂ z₂` is integrable on every ball of `ℂ × ℂ`. -/
+theorem integrableOn_ball_productInitialMetric_of_lt_one {a₁ a₂ : ℝ}
+    (h₁ : a₁ < 1) (h₂ : a₂ < 1) (R : ℝ) :
+    IntegrableOn (fun p : ℂ × ℂ => productInitialMetric a₁ a₂ p)
+      (Metric.ball (0 : ℂ × ℂ) R) volume := by
+  have h₁int : Integrable (fun z : ℂ => rankOneMetric a₁ z)
+      (volume.restrict (Metric.closedBall (0 : ℂ) R)) :=
+    integrableOn_closedBall_rankOneMetric_of_lt_one h₁ R
+  have h₂int : Integrable (fun z : ℂ => rankOneMetric a₂ z)
+      (volume.restrict (Metric.closedBall (0 : ℂ) R)) :=
+    integrableOn_closedBall_rankOneMetric_of_lt_one h₂ R
+  have hprod := h₁int.mul_prod h₂int
+  rw [Measure.prod_restrict, ← Measure.volume_eq_prod ℂ ℂ] at hprod
+  have hball : Metric.ball (0 : ℂ × ℂ) R ⊆
+      Metric.closedBall (0 : ℂ) R ×ˢ Metric.closedBall (0 : ℂ) R := by
+    intro p hp
+    rw [Metric.mem_ball, dist_zero_right, Prod.norm_def] at hp
+    constructor
+    · rw [Metric.mem_closedBall, dist_zero_right]
+      exact le_of_lt ((le_max_left _ _).trans_lt hp)
+    · rw [Metric.mem_closedBall, dist_zero_right]
+      exact le_of_lt ((le_max_right _ _).trans_lt hp)
+  exact IntegrableOn.mono_set hprod hball
+
+/-- The product initial metric is therefore locally integrable on the split
+chart whenever both weights are below `1`. -/
+theorem locallyIntegrable_productInitialMetric_of_lt_one {a₁ a₂ : ℝ}
+    (h₁ : a₁ < 1) (h₂ : a₂ < 1) :
+    LocallyIntegrable (fun p : ℂ × ℂ => productInitialMetric a₁ a₂ p) volume := by
+  rw [locallyIntegrable_iff]
+  intro K hK
+  obtain ⟨R, hR⟩ := hK.isBounded.subset_ball (0 : ℂ × ℂ)
+  exact IntegrableOn.mono_set
+    (integrableOn_ball_productInitialMetric_of_lt_one h₁ h₂ R) hR
 
 end
 
