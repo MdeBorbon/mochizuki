@@ -709,3 +709,10 @@ end VectorBundleChecks
 #print axioms Mochizuki.MultiVariableTests.hasBidiscHolomorphicFactorAtZero_of_bidiscGrowthBoundAtZero
 #print axioms Mochizuki.MultiVariableTests.bidiscGrowthBoundAtZero_of_hasBidiscHolomorphicFactorAtZero
 #print axioms Mochizuki.MultiVariableTests.bidiscGrowthBoundAtZero_iff_hasBidiscHolomorphicFactorAtZero
+
+/-! Two-component weighted bidisc lattices (Plan D). -/
+
+#print axioms Mochizuki.BidiscWeightedSectionGrowth
+#print axioms Mochizuki.mul_two_rpow_neg_le_iff
+#print axioms Mochizuki.bidiscWeightedSectionGrowth_iff_bidiscGrowthBoundAtZero
+#print axioms Mochizuki.bidiscWeightedSectionGrowth_iff_factor
