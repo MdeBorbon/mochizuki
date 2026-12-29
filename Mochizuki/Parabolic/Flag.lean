@@ -1,7 +1,7 @@
 module
 
 public import Mochizuki.Parabolic.Residue
-public import Mathlib.Data.Complex.Basic
+public import Mathlib.Basic.Complex.Basic
 
 /-!
 Increasing filtrations on one complex fibre. All test indices are real.
@@ -34,7 +34,7 @@ theorem lower_le (F : Flag V) (t : ℝ) : F.lower t ≤ F.step t :=
   iSup_le fun _ => iSup_le fun hu => F.mono (le_of_lt hu)
 
 theorem le_lower (F : Flag V) {u t : ℝ} (hu : u < t) : F.step u ≤ F.lower t :=
-  le_iSup₂ (fun v (_ : v < t) => F.step v) u hu
+  le_iSup₂ u hu
 
 theorem lower_eq_of_not_mem (F : Flag V) {t : ℝ} (ht : t ∉ F.levels) :
     F.lower t = F.step t := by
@@ -66,6 +66,7 @@ def twoStep (T : Submodule ℂ V) (a : ℝ) (ha : 0 < a) : Flag V where
   step t := if t < 0 then ⊥ else if t < a then T else ⊤
   mono := by
     intro s t h
+    dsimp only
     by_cases hs : s < 0
     · rw [ite_eq_left hs]
       exact bot_le
