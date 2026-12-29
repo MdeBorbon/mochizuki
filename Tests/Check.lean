@@ -824,3 +824,60 @@ example : originCartierData.unit 2 = 2 := rfl
 #print axioms Mochizuki.originCartierSection
 #print axioms Mochizuki.originCartierSection_second_one
 #print axioms Mochizuki.originCartierSection_nonzero
+
+/-! Explicit finite even cohomology of P¹ × P¹ and Chern arithmetic (Plan C). -/
+
+example : Mochizuki.Parabolic.GlobalCohomology.surfaceCup.cup
+    Mochizuki.Parabolic.GlobalCohomology.rulingA
+    Mochizuki.Parabolic.GlobalCohomology.rulingB = 1 :=
+  Mochizuki.Parabolic.GlobalCohomology.rulingA_mul_rulingB
+
+example : Mochizuki.Parabolic.GlobalCohomology.surfaceLineData.B
+    Mochizuki.Parabolic.GlobalCohomology.surfaceCup = 4 :=
+  Mochizuki.Parabolic.GlobalCohomology.surfaceLine_B
+
+example : Mochizuki.Parabolic.GlobalCohomology.surfaceDirectSum.B
+    Mochizuki.Parabolic.GlobalCohomology.surfaceCup = 13 / 3 :=
+  Mochizuki.Parabolic.GlobalCohomology.surfaceDirectSum_B_value
+
+example : Mochizuki.Parabolic.GlobalCohomology.surfaceInterface.parabolicDegree
+    Mochizuki.Parabolic.GlobalCohomology.polarization = 25 / 6 :=
+  Mochizuki.Parabolic.GlobalCohomology.surfaceInterface_parabolicDegree
+
+#print axioms Mochizuki.Parabolic.GlobalCohomology.Class.instCommRing
+#print axioms Mochizuki.Parabolic.GlobalCohomology.surfaceCup
+#print axioms Mochizuki.Parabolic.GlobalCohomology.include2_mul_include2_eq
+#print axioms Mochizuki.Parabolic.GlobalCohomology.rulingAClass_sq
+#print axioms Mochizuki.Parabolic.GlobalCohomology.rulingBClass_sq
+#print axioms Mochizuki.Parabolic.GlobalCohomology.rulingAClass_mul_rulingBClass
+#print axioms Mochizuki.Parabolic.GlobalCohomology.topClass_ne_zero
+#print axioms Mochizuki.Parabolic.GlobalCohomology.surfaceLineDatum
+#print axioms Mochizuki.Parabolic.GlobalCohomology.surfaceLineDatum_ch2
+#print axioms Mochizuki.Parabolic.GlobalCohomology.surfaceLineDatum_C
+#print axioms Mochizuki.Parabolic.GlobalCohomology.surfaceLineDatum_B_regression
+#print axioms Mochizuki.Parabolic.GlobalCohomology.surfaceLineDatum_B
+#print axioms Mochizuki.Parabolic.GlobalCohomology.surfaceLineBundleDatum
+#print axioms Mochizuki.Parabolic.GlobalCohomology.surfaceLine_C
+#print axioms Mochizuki.Parabolic.GlobalCohomology.surfaceLine_B
+#print axioms Mochizuki.Parabolic.GlobalCohomology.surfaceLine_C_ne_zero
+#print axioms Mochizuki.Parabolic.GlobalCohomology.surfaceLine_B_ne_zero
+#print axioms Mochizuki.Parabolic.GlobalCohomology.surfaceInterface
+#print axioms Mochizuki.Parabolic.GlobalCohomology.surfaceInterface_evalB
+#print axioms Mochizuki.Parabolic.GlobalCohomology.surfaceInterface_parabolicDegree
+#print axioms Mochizuki.Parabolic.GlobalCohomology.surfaceDirectSum
+#print axioms Mochizuki.Parabolic.GlobalCohomology.surfaceDirectSum_C_add
+#print axioms Mochizuki.Parabolic.GlobalCohomology.surfaceDirectSum_B_add
+#print axioms Mochizuki.Parabolic.GlobalCohomology.surfaceDirectSum_C_value
+#print axioms Mochizuki.Parabolic.GlobalCohomology.surfaceDirectSum_B_value
+#print axioms Mochizuki.Parabolic.GlobalCohomology.ChernLawsRealization.datum
+#print axioms Mochizuki.Parabolic.GlobalCohomology.ChernLawsRealization.laws
+#print axioms Mochizuki.Parabolic.GlobalCohomology.ChernLawsRealization.parC_eq_surfaceLineDatum
+#print axioms Mochizuki.Parabolic.GlobalCohomology.ChernLawsRealization.parB_regression
+#print axioms Mochizuki.Parabolic.GlobalCohomology.ChernLawsRealization.parB_eq_surfaceLineDatum
+#print axioms Mochizuki.Parabolic.GlobalCohomology.ChernLawsRealization.bundleLaws
+#print axioms Mochizuki.Parabolic.GlobalCohomology.ChernLawsRealization.bundleParC_eq
+#print axioms Mochizuki.Parabolic.GlobalCohomology.ChernLawsRealization.bundleParB_eq
+#print axioms Mochizuki.Parabolic.GlobalCohomology.ChernLawsRealization.concrete_parC
+#print axioms Mochizuki.Parabolic.GlobalCohomology.ChernLawsRealization.concrete_parB
+#print axioms Mochizuki.Parabolic.GlobalCohomology.ChernLawsRealization.concrete_parDegP
+#print axioms Mochizuki.Parabolic.GlobalCohomology.ChernLawsRealization.concrete_parB_ne_zero
