@@ -495,3 +495,50 @@ end GluingChecks
 #print axioms Mochizuki.MultiVariableRemovable.exists_global_glue_of_local_common_radius
 #print axioms Mochizuki.MultiVariableRemovable.exists_uniform_glue_of_compact
 #print axioms Mochizuki.MultiVariableRemovable.exists_uniform_glue_on_compact
+
+/-! Flag-extracted parabolic Chern datum checks (Plan C). -/
+
+namespace FlagChernChecks
+
+open Mochizuki
+open Mochizuki.Parabolic
+
+private noncomputable abbrev testFlag : Flag ℂ :=
+  Flag.twoStep (⊥ : Submodule ℂ ℂ) (1 : ℝ) zero_lt_one
+
+private noncomputable abbrev testFlagDatum :
+    ChernDatum (I := Unit)
+      (flagLevels (I := Unit) (fun _ => testFlag))
+      (fun _ _ => Equiv.refl Unit) ℝ ℝ :=
+  flagChernDatum (I := Unit) (V := ℂ) (fun _ => testFlag)
+    (0 : ℝ) (0 : ℝ) (fun _ => 0) (fun _ _ => 0)
+    (fun _ _ _ => 0) (by intro i j z; rfl)
+
+example :
+    ∑ a ∈ flagLevels (I := Unit) (fun _ => testFlag) (),
+        testFlagDatum.r () a = 1 := by
+  have h := flagChernDatum_sum_r (I := Unit) (V := ℂ) (fun _ => testFlag)
+    (0 : ℝ) (0 : ℝ) (fun _ => 0) (fun _ _ => 0)
+    (fun _ _ _ => 0) (by intro i j z; rfl) ()
+  change ∑ a ∈ flagLevels (I := Unit) (fun _ => testFlag) (),
+      testFlag.gradedRank a = 1
+  simpa using h
+
+example : testFlagDatum.C = 0 := by
+  change (flagChernDatum (I := Unit) (V := ℂ) (fun _ => testFlag)
+    (0 : ℝ) (0 : ℝ) (fun _ => 0) (fun _ _ => 0)
+    (fun _ _ _ => 0) (by intro i j z; rfl)).C = 0
+  rw [flagChernDatum_C]
+  simp [Flag.weightedRankSum]
+
+end FlagChernChecks
+
+#print axioms Mochizuki.Parabolic.flagChernDatum
+#print axioms Mochizuki.Parabolic.flagChernDatum_r
+#print axioms Mochizuki.Parabolic.flagChernDatum_r2
+#print axioms Mochizuki.Parabolic.flagChernDatum_sum_r
+#print axioms Mochizuki.Parabolic.flagChernDatum_sum_r2
+#print axioms Mochizuki.Parabolic.flagChernDatum_sum_r2_right
+#print axioms Mochizuki.Parabolic.flagChernDatum_C
+#print axioms Mochizuki.Parabolic.flagChernDatum_diagTerm
+#print axioms Mochizuki.Parabolic.flagChernDatum_B
