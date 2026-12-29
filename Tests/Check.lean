@@ -775,3 +775,18 @@ end VectorBundleChecks
 #print axioms Mochizuki.Parabolic.FilteredFibreModel.positiveWeightPlane_strictlyStable
 #print axioms Mochizuki.Parabolic.FilteredFibreModel.positiveWeightPlane_coordinateLine_correction
 #print axioms Mochizuki.Parabolic.FilteredFibreModel.positiveWeightPlane_quotient_coordinateLine_degree
+
+/-! Plan E initial singular Hermitian metric in a split surface chart. -/
+
+#print axioms Mochizuki.rankOneMetric_eq_norm_rpow
+#print axioms Mochizuki.productInitialNorm_sq
+#print axioms Mochizuki.productInitialMetric_pos
+#print axioms Mochizuki.splitInitialMatrixComplex_isHermitian
+#print axioms Mochizuki.splitInitialMatrixComplex_mulVec_form
+#print axioms Mochizuki.splitInitialMatrix_det_pos
+#print axioms Mochizuki.splitInitialForm_pos
+#print axioms Mochizuki.contDiffAt_productInitialMetric
+#print axioms Mochizuki.chernCoeffFirst_productInitialMetric
+#print axioms Mochizuki.chernCoeffSecond_productInitialMetric
+#print axioms Mochizuki.smoothChernCurvature_productInitialMetric
+#print axioms Mochizuki.bidiscWeightedSectionGrowth_iff_factor_initialNorm
