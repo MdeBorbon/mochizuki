@@ -402,3 +402,9 @@ example (z : ((Set.univ ∪ Set.univ : Set ℂ) : Set ℂ)) :
 #print axioms Mochizuki.deriv_simpleZeroCoord_zero
 #print axioms Mochizuki.logResidue_pullback
 #print axioms Mochizuki.logForm_coordinate_change
+
+
+/-! Conditional Plan F BG and equality conclusions. -/
+
+#print axioms Mochizuki.parabolicBG_nonpos_of_chernWeil
+#print axioms Mochizuki.surfaceCurvature_zero_of_chernWeil_eq_zero
