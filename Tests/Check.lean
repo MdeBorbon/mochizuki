@@ -354,3 +354,17 @@ example : chernCoeff (fun _ : ℂ => (1 : ℝ)) Complex.I = 0 := by
 #print axioms Mochizuki.latticeOrder_mono_left
 #print axioms Mochizuki.latticeOrder_antitone_right
 #print axioms Mochizuki.latticeOrder_shift
+
+
+/-! Local holomorphic section sheaf and gluing (Plan B). -/
+
+example : ∀ z ∈ (Set.univ : Set ℂ),
+    (holomorphicGlue (F := ℂ) isOpen_univ isOpen_univ
+      (⟨id, differentiableOn_id⟩ : holomorphicSections (E := ℂ) (F := ℂ) Set.univ)
+      (⟨id, differentiableOn_id⟩ : holomorphicSections (E := ℂ) (F := ℂ) Set.univ)
+      (by intro x _; rfl)).1 z = z := by
+  intro z _
+  exact holomorphicGlue_eq_left_on _ _ _ _ _ z (Set.mem_univ z)
+
+#print axioms Mochizuki.holomorphicGlue
+#print axioms Mochizuki.eq_holomorphicGlue_on

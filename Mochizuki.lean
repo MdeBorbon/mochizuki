@@ -19,3 +19,4 @@ public import Mochizuki.Parabolic.ChernChart
 public import Mochizuki.Parabolic.ChernLaws
 public import Mochizuki.Parabolic.ChernRankAdapter
 public import Mochizuki.Parabolic.SurfaceEnergyIntegral
+public import Mochizuki.Parabolic.HolomorphicSheaf
