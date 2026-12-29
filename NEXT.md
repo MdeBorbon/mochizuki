@@ -31,6 +31,8 @@ New module [AdaptedBasis.lean](Mochizuki/Parabolic/AdaptedBasis.lean) supplies t
 
 New modules [GradedMapRank.lean](Mochizuki/Parabolic/GradedMapRank.lean) and [LatticeOrderCut.lean](Mochizuki/Parabolic/LatticeOrderCut.lean) add `Flag.PreservesBetween`, `Flag.gradedMapBetween`, `Flag.gradedEquivBetween`, `Flag.activeLevels`, `Flag.gradedRank_eq_zero_of_not_mem_levels`, `Flag.sum_gradedRank_activeLevels`, `Flag.activeLevels_eq_of_gradedEquivBetween`, `Flag.insertLevel`, and the cut normalization `cutWeight`, `cutSpectrum`, `cutWeight_add_one`, `cutSpectrum_idempotent`. Axioms remain standard only.
 
+New module [SurfaceEnergy.lean](Mochizuki/Parabolic/SurfaceEnergy.lean) begins Plan F at the pointwise level. `matrixNormSq` is the Hilbert–Schmidt squared norm from the positive trace pairing; `matrixNormSq_nonneg`, `matrixNormSq_eq_zero_iff`, and `matrixNormSq_skew_eq_neg_trace_sq` establish positivity, rigidity and the skew-Hermitian square identity. For a `PrimitiveUnitaryForm` (skew-Hermitian valued 2-form in the oriented unitary coframe `e₀,…,e₃`, of type (1,1), primitive for `ω = e₀∧e₁ + e₂∧e₃`), `PrimitiveUnitaryForm.traceTopCoeff_eq_pointwiseNormSq` proves the pointwise identity `tr(F ∧ F) = |F|² vol` in the M06 normalization. The concrete rank-one form `I(e₀∧e₁ - e₂∧e₃)` checks both sides equal `2`. Still missing for Plan F: integration of top forms and measures, the Chern–Weil comparison, and the zero-energy rigidity from measure-theoretic positivity.
+
 ## Single-variable boundary lemma (Plan D, first item)
 
 The Ultramath swarm produced a complete sorry-free proof, independently re-elaborated and accepted, now integrated in [Removable.lean](Mochizuki/Parabolic/Removable.lean):

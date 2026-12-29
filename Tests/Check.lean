@@ -233,3 +233,41 @@ noncomputable example {a : ℝ} (ha : 0 < a) :
 #print axioms Mochizuki.Flag.sum_gradedRank_activeLevels
 #print axioms Mochizuki.cutWeight_add_one
 #print axioms Mochizuki.cutSpectrum_idempotent
+
+/-! Pointwise surface energy identity (Plan F). -/
+
+private def testCoeff (i j : Fin 4) : ℝ :=
+  if i = 0 ∧ j = 1 then 1
+  else if i = 2 ∧ j = 3 then -1
+  else if i = 1 ∧ j = 0 then -1
+  else if i = 3 ∧ j = 2 then 1
+  else 0
+
+noncomputable def testPrimitiveI : PrimitiveUnitaryForm 1 where
+  F := fun i j => Matrix.of fun _ _ => (testCoeff i j : ℂ) * Complex.I
+  skew := by
+    intro i j
+    ext a b
+    fin_cases i <;> fin_cases j <;> simp [testCoeff, Matrix.neg_apply]
+  skewHermitian := by
+    intro i j
+    ext a b
+    fin_cases i <;> fin_cases j <;> simp [testCoeff, Complex.conj_I, Matrix.neg_apply]
+  type11_a := by ext a b; simp [testCoeff]
+  type11_b := by ext a b; simp [testCoeff]
+  primitive := by ext a b; simp [testCoeff]
+
+@[simp] theorem testPrimitiveI_norm : pointwiseNormSq testPrimitiveI.F = 2 := by
+  simp [pointwiseNormSq, testPrimitiveI, matrixNormSq, Matrix.trace_fin_one, Matrix.mul_apply,
+    testCoeff]
+  norm_num
+
+@[simp] theorem testPrimitiveI_traceTop : traceTopCoeff testPrimitiveI.F = 2 := by
+  simp [traceTopCoeff, testPrimitiveI, Matrix.trace_fin_one, Matrix.mul_apply, testCoeff]
+
+example : traceTopCoeff testPrimitiveI.F = (pointwiseNormSq testPrimitiveI.F : ℂ) :=
+  PrimitiveUnitaryForm.traceTopCoeff_eq_pointwiseNormSq testPrimitiveI
+
+#print axioms Mochizuki.PrimitiveUnitaryForm.traceTopCoeff_eq_pointwiseNormSq
+#print axioms Mochizuki.matrixNormSq_nonneg
+#print axioms Mochizuki.matrixNormSq_eq_zero_iff
