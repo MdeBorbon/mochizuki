@@ -1081,3 +1081,58 @@ example : Mochizuki.Parabolic.Saturated.fibreLineOneX2At0_inducedDegree =
 #print axioms Mochizuki.Parabolic.Saturated.fibreLineOneX2At0_inducedDegree
 #print axioms Mochizuki.Parabolic.Saturated.fibreLineOneX2At0_quotientDegree
 #print axioms Mochizuki.Parabolic.Saturated.concrete_parabolicDegree_add
+
+/-! Algebraic and analytic SNC logarithmic cotangent models (Plan B.4). -/
+
+example : LinearMap.range (Mochizuki.toRegular Mochizuki.polyZ Mochizuki.polyW) =
+    LinearMap.ker (Mochizuki.residuePair Mochizuki.polyZ Mochizuki.polyW) :=
+  (Mochizuki.poly_residueSequence_exact).1
+
+example : Mochizuki.residuePair Mochizuki.polyZ Mochizuki.polyW
+    (Mochizuki.logBasisZ Mochizuki.Poly2) ≠ 0 :=
+  Mochizuki.polyZ_residue_nontrivial
+
+example : Mochizuki.sncLogMatrix (fun _ => 1) (fun _ => 1) (0, 0) = 1 :=
+  Mochizuki.sncLogMatrix_origin _ _
+
+example : (Mochizuki.sncLogMatrix (Mochizuki.sncShearUnit 1)
+    Mochizuki.sncUnitOne (0, 0)).det = 1 := by
+  rw [Mochizuki.det_sncLogMatrix_shear]
+  norm_num
+
+#print axioms Mochizuki.LogForm2
+#print axioms Mochizuki.logBasisZ
+#print axioms Mochizuki.toRegular
+#print axioms Mochizuki.residueZ
+#print axioms Mochizuki.residueW
+#print axioms Mochizuki.residuePair
+#print axioms Mochizuki.range_toRegular_eq_ker_residuePair
+#print axioms Mochizuki.residuePair_surjective
+#print axioms Mochizuki.toRegular_injective_of_nonzero
+#print axioms Mochizuki.residueSequence_exact
+#print axioms Mochizuki.polyZ_residue_nontrivial
+#print axioms Mochizuki.polyW_residue_nontrivial
+#print axioms Mochizuki.poly_residueSequence_exact
+#print axioms Mochizuki.poly_toRegular_injective
+#print axioms Mochizuki.poly_regular_form_in_kernel
+#print axioms Mochizuki.poly_logBasisZ_not_regular
+#print axioms Mochizuki.sncLogMatrix
+#print axioms Mochizuki.sncLogMatrix_origin
+#print axioms Mochizuki.det_sncLogMatrix_origin
+#print axioms Mochizuki.unitPullbackPair_eq_mulVec
+#print axioms Mochizuki.unitPullbackPair_origin
+#print axioms Mochizuki.partialZ1_mul
+#print axioms Mochizuki.partialZ2_mul
+#print axioms Mochizuki.partialZ1_eq_fderiv
+#print axioms Mochizuki.partialZ2_eq_fderiv
+#print axioms Mochizuki.partialZ1_sncUnitMap_comp
+#print axioms Mochizuki.sncLogMatrix_cocycle
+#print axioms Mochizuki.unitPullbackPair_comp
+#print axioms Mochizuki.sncLogMatrix_shear
+#print axioms Mochizuki.sncLogMatrix_shear_mul_inv
+#print axioms Mochizuki.sncLogMatrix_shear_nontrivial
+#print axioms Mochizuki.sncShearFrameChange
+#print axioms Mochizuki.sncShearSectionEquiv_apply
+#print axioms Mochizuki.det_sncLogMatrix_shear
+#print axioms Mochizuki.sncShearFrameChangeInv
+#print axioms Mochizuki.sncShearSectionEquiv_symm_eq
