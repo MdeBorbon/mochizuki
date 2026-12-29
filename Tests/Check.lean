@@ -323,3 +323,13 @@ example : chernCoeff (fun _ : ℂ => (1 : ℝ)) Complex.I = 0 := by
 #print axioms Mochizuki.chernCoeff_rankOneMetric
 #print axioms Mochizuki.partialZ_rankOneMetric_cast
 #print axioms Mochizuki.chernCoeff_const
+
+
+/-! Parabolic Chern weight-shift and refinement laws. -/
+
+#print axioms Mochizuki.Parabolic.ChernLaws.parC_shift
+#print axioms Mochizuki.Parabolic.ChernLaws.parB_shift
+#print axioms Mochizuki.Parabolic.ChernLaws.parC_of_refines
+#print axioms Mochizuki.Parabolic.ChernLaws.parB_of_refines
+#print axioms Mochizuki.Parabolic.ChernLaws.parB_eq_half_cup_parC_parC_rankOne
+#print axioms Mochizuki.Parabolic.ChernLaws.half_ordered_eq_unordered
