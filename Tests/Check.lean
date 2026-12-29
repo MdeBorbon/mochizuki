@@ -337,3 +337,11 @@ example : chernCoeff (fun _ : ℂ => (1 : ℝ)) Complex.I = 0 := by
 #print axioms Mochizuki.PrimitiveUnitaryForm.pointwiseNormSq_nonneg
 #print axioms Mochizuki.PrimitiveUnitaryForm.pointwiseNormSq_eq_zero_iff
 #print axioms Mochizuki.PrimitiveUnitaryForm.traceTopCoeff_eq_zero_iff
+
+
+/-! Flag-to-Chern rank adapter checks. -/
+
+#print axioms Mochizuki.Flag.prod_gradedRank
+#print axioms Mochizuki.Flag.prod_doubleRank
+#print axioms Mochizuki.Flag.prod_weightedRankSum
+#print axioms Mochizuki.Flag.prod_weightedSqRankSum
