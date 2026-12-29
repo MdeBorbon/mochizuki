@@ -568,3 +568,32 @@ end FlagChernChecks
 #print axioms Mochizuki.logNablaFirst_zpow_mul_one
 #print axioms Mochizuki.logNablaSecond_zpow_one
 #print axioms Mochizuki.logResiduePair_shift
+
+/-! Higher-rank holomorphic frame changes (Plan B). -/
+
+namespace VectorBundleChecks
+
+open Mochizuki
+
+private noncomputable def scalarOne :
+    MatrixFrameChange (r := 2) (U := (Set.univ : Set ℂ)) :=
+  MatrixFrameChange.scalar 2 (fun _ : ℂ => (1 : ℂ))
+    (differentiableOn_const (𝕜 := ℂ) (s := Set.univ) (1 : ℂ))
+    (by intro x hx; norm_num)
+
+noncomputable example :
+    MatrixFrameChange (r := 2) (U := (Set.univ : Set ℂ)) :=
+  MatrixFrameChange.comp scalarOne scalarOne
+
+noncomputable example :
+    (scalarOne.toLinearEquiv).trans scalarOne.toLinearEquiv =
+      (MatrixFrameChange.comp scalarOne scalarOne).toLinearEquiv :=
+  MatrixFrameChange.toLinearEquiv_trans scalarOne scalarOne
+
+end VectorBundleChecks
+
+#print axioms Mochizuki.MatrixFrameChange.toLinearEquiv
+#print axioms Mochizuki.MatrixFrameChange.comp
+#print axioms Mochizuki.MatrixFrameChange.scalar
+#print axioms Mochizuki.MatrixFrameChange.toLinearEquiv_apply
+#print axioms Mochizuki.MatrixFrameChange.toLinearEquiv_trans

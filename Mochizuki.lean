@@ -21,6 +21,7 @@ public import Mochizuki.Parabolic.ChernRankAdapter
 public import Mochizuki.Parabolic.FlagChernDatum
 public import Mochizuki.Parabolic.SurfaceEnergyIntegral
 public import Mochizuki.Parabolic.HolomorphicSheaf
+public import Mochizuki.Parabolic.VectorBundleSheaf
 public import Mochizuki.Parabolic.StabilityArithmetic
 public import Mochizuki.Parabolic.LogConnectionLattice
 public import Mochizuki.Parabolic.LogarithmicForms
