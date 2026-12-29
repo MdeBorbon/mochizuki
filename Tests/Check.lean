@@ -657,3 +657,8 @@ end VectorBundleChecks
 #print axioms Mochizuki.finrank_map_mkQ_add_finrank_inf
 #print axioms Mochizuki.quotient_gradedRank_eq_sub
 #print axioms Mochizuki.quotient_gradedRank_eq
+#print axioms Mochizuki.Flag.lower_eq_step_of_isMax
+#print axioms Mochizuki.Flag.comapSubmodule_lower
+#print axioms Mochizuki.Flag.map_subtype_comap_eq_inf
+#print axioms Mochizuki.comapSubmodule_gradedRank_eq
+#print axioms Mochizuki.gradedRank_comapSubmodule_add_quotient

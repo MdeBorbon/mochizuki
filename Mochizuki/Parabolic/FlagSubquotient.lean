@@ -95,6 +95,99 @@ theorem comapSubmodule_lower_le (F : Flag V) (S : Submodule ℂ V) (t : ℝ) :
   refine iSup_le fun u => iSup_le fun hu => ?_
   exact Submodule.comap_mono (F.le_lower hu)
 
+
+/-- If `w` is the largest jump below `t`, the lower filtration at `t` equals
+the step at `w`. -/
+theorem lower_eq_step_of_isMax (F : Flag V) {t w : ℝ}
+    (_hwmem : w ∈ F.levels) (hwt : w < t)
+    (hmax : ∀ u ∈ F.levels, u < t → u ≤ w) :
+    F.lower t = F.step w := by
+  apply le_antisymm
+  · unfold Flag.lower
+    refine iSup_le fun u => iSup_le fun hu => ?_
+    intro x hx
+    by_cases hx0 : x = 0
+    · rw [hx0]
+      exact (F.step w).zero_mem
+    · obtain ⟨v, hv, hvu, hxv⟩ := F.attained u x hx hx0
+      have hvt : v < t := lt_of_le_of_lt hvu hu
+      exact F.mono (hmax v hv hvt) hxv
+  · exact F.le_lower hwt
+
+/-- The lower filtration is either the step at the largest jump below `t`, or
+zero when there is no jump below `t`. -/
+theorem lower_eq_step_max (F : Flag V) (t : ℝ) :
+    (∃ w, (w ∈ F.levels ∧ w < t ∧
+        (∀ u ∈ F.levels, u < t → u ≤ w) ∧ F.lower t = F.step w)) ∨
+      ((∀ u ∈ F.levels, ¬ u < t) ∧ F.lower t = ⊥) := by
+  classical
+  let s : Finset ℝ := F.levels.filter (fun u => u < t)
+  by_cases hs : s.Nonempty
+  · let w : ℝ := s.max' hs
+    have hwS : w ∈ s := Finset.max'_mem s hs
+    have hw := Finset.mem_filter.mp hwS
+    have hmax : ∀ u ∈ F.levels, u < t → u ≤ w := by
+      intro u hu hut
+      exact Finset.le_max' s u (Finset.mem_filter.mpr ⟨hu, hut⟩)
+    exact Or.inl ⟨w, hw.1, hw.2, hmax,
+      lower_eq_step_of_isMax F hw.1 hw.2 hmax⟩
+  · right
+    refine ⟨?_, ?_⟩
+    · intro u hu hut
+      exact hs ⟨u, Finset.mem_filter.mpr ⟨hu, hut⟩⟩
+    · apply le_bot_iff.mp
+      unfold Flag.lower
+      refine iSup_le fun u => iSup_le fun hu => ?_
+      rw [le_bot_iff]
+      rw [Submodule.eq_bot_iff]
+      intro x hx
+      by_contra hx0
+      obtain ⟨v, hv, hvu, hxv⟩ := F.attained u x hx hx0
+      exact (show ¬ (v < t) from fun h =>
+          hs ⟨v, Finset.mem_filter.mpr ⟨hv, h⟩⟩)
+        (lt_of_le_of_lt hvu hu)
+
+/-- The lower filtration on a restricted submodule is the preimage of the
+ambient lower filtration. -/
+theorem comapSubmodule_lower (F : Flag V) (S : Submodule ℂ V) (t : ℝ) :
+    (F.comapSubmodule S).lower t = (F.lower t).comap S.subtype := by
+  rcases F.lower_eq_step_max t with ⟨w, ⟨hw, hwt, hmax, hlow⟩⟩ |
+    ⟨hnone, hlow⟩
+  · have hmax' : ∀ u ∈ (F.comapSubmodule S).levels, u < t → u ≤ w :=
+      fun u hu hut => hmax u hu hut
+    have hlow' : (F.comapSubmodule S).lower t = (F.comapSubmodule S).step w :=
+      lower_eq_step_of_isMax (F.comapSubmodule S) hw hwt hmax'
+    rw [hlow, hlow', comapSubmodule_step]
+  · have hlow' : (F.comapSubmodule S).lower t = ⊥ := by
+      apply le_bot_iff.mp
+      unfold Flag.lower
+      refine iSup_le fun u => iSup_le fun hu => ?_
+      rw [le_bot_iff]
+      rw [Submodule.eq_bot_iff]
+      intro x hx
+      have hxV : x.1 ∈ F.step u := by simpa [Submodule.mem_comap] using hx
+      by_contra hx0
+      have hxV0 : x.1 ≠ 0 := by
+        intro h
+        apply hx0
+        apply Subtype.ext
+        exact h
+      obtain ⟨v, hv, hvu, hxv⟩ := F.attained u x.1 hxV hxV0
+      exact (hnone v hv) (lt_of_le_of_lt hvu hu)
+    rw [hlow, hlow']
+    ext x
+    simp
+
+/-- The image of the preimage of `P` under `S.subtype` is `P ∩ S`. -/
+theorem map_subtype_comap_eq_inf (P S : Submodule ℂ V) :
+    (P.comap S.subtype).map S.subtype = P ⊓ S := by
+  ext x
+  constructor
+  · rintro ⟨y, hy, rfl⟩
+    exact ⟨by simpa [Submodule.mem_comap] using hy, y.2⟩
+  · rintro ⟨hxP, hxS⟩
+    exact ⟨⟨x, hxS⟩, by simpa [Submodule.mem_comap] using hxP, rfl⟩
+
 /-- The image of the restricted step in the ambient space is `S ∩ F_t`. -/
 theorem comapSubmodule_step_map (F : Flag V) (S : Submodule ℂ V) (t : ℝ) :
     ((F.comapSubmodule S).step t).map S.subtype = (F.step t) ⊓ S := by
@@ -189,6 +282,52 @@ theorem quotient_gradedRank_eq (F : Flag V) (S : Submodule ℂ V) (t : ℝ) :
   rw [quotient_gradedRank_eq_sub]
   have hs := finrank_map_mkQ_add_finrank_inf S (F.step t)
   have hl := finrank_map_mkQ_add_finrank_inf S (F.lower t)
+  omega
+
+/-- Graded rank of the restricted flag: `(dim(F_t ∩ S) - dim(F_<t ∩ S))`. -/
+theorem comapSubmodule_gradedRank_eq (F : Flag V) (S : Submodule ℂ V) (t : ℝ) :
+    Flag.gradedRank (F.comapSubmodule S) t =
+      Module.finrank ℂ ↥((F.step t) ⊓ S) -
+        Module.finrank ℂ ↥((F.lower t) ⊓ S) := by
+  have h := Flag.gradedRank_add_finrank_lower (F.comapSubmodule S) t
+  have hstep : Module.finrank ℂ ↥((F.comapSubmodule S).step t) =
+      Module.finrank ℂ ↥((F.step t) ⊓ S) := by
+    rw [← Submodule.finrank_map_subtype_eq (p := S)
+      (q := (F.comapSubmodule S).step t)]
+    rw [Flag.comapSubmodule_step_map]
+  have hlow : Module.finrank ℂ ↥((F.comapSubmodule S).lower t) =
+      Module.finrank ℂ ↥((F.lower t) ⊓ S) := by
+    rw [Flag.comapSubmodule_lower]
+    rw [← Submodule.finrank_map_subtype_eq (p := S)
+      (q := (F.lower t).comap S.subtype)]
+    rw [Flag.map_subtype_comap_eq_inf]
+  rw [hstep, hlow] at h
+  have hle : Module.finrank ℂ ↥((F.lower t) ⊓ S) ≤
+      Module.finrank ℂ ↥((F.step t) ⊓ S) :=
+    Submodule.finrank_mono (inf_le_inf_right S (F.lower_le t))
+  change Module.finrank ℂ ((F.comapSubmodule S).Gr t) = _
+  omega
+
+/-- Exact rank decomposition for the quotient sequence of flags:
+`gradedRank(F|_S) + gradedRank(F/S) = gradedRank(F)`. -/
+theorem gradedRank_comapSubmodule_add_quotient (F : Flag V) (S : Submodule ℂ V) (t : ℝ) :
+    Flag.gradedRank (F.comapSubmodule S) t + Flag.gradedRank (F.quotient S) t =
+      Flag.gradedRank F t := by
+  rw [comapSubmodule_gradedRank_eq, quotient_gradedRank_eq]
+  let sF : ℕ := Module.finrank ℂ ↥(F.step t)
+  let lF : ℕ := Module.finrank ℂ ↥(F.lower t)
+  let iS : ℕ := Module.finrank ℂ ↥((F.step t) ⊓ S)
+  let iL : ℕ := Module.finrank ℂ ↥((F.lower t) ⊓ S)
+  let qS : ℕ := Module.finrank ℂ ↥((F.step t).map (Submodule.mkQ S))
+  let qL : ℕ := Module.finrank ℂ ↥((F.lower t).map (Submodule.mkQ S))
+  have hs : qS + iS = sF := finrank_map_mkQ_add_finrank_inf S (F.step t)
+  have hl : qL + iL = lF := finrank_map_mkQ_add_finrank_inf S (F.lower t)
+  have hF : Flag.gradedRank F t + lF = sF := Flag.gradedRank_add_finrank_lower F t
+  have hql : qL ≤ qS := Submodule.finrank_mono
+    (Submodule.map_mono (F.lower_le t) :
+      (F.lower t).map (Submodule.mkQ S) ≤ (F.step t).map (Submodule.mkQ S))
+  have hil : iL ≤ iS := Submodule.finrank_mono (inf_le_inf_right S (F.lower_le t))
+  change (iS - iL) + ((sF - iS) - (lF - iL)) = Flag.gradedRank F t
   omega
 
 end FiniteDimensional
