@@ -764,3 +764,14 @@ end VectorBundleChecks
 #print axioms Mochizuki.Prop61.extendedGap_zero_example
 #print axioms Mochizuki.Prop61.positiveData_gapCondition
 #print axioms Mochizuki.Prop61.positiveData_nonAnalyticWitness
+
+/-! Plan E filtered-fibre stability and conditional energy comparison. -/
+
+#print axioms Mochizuki.Parabolic.FilteredFibreModel.parabolicDegree_induced_add_quotient
+#print axioms Mochizuki.Parabolic.parabolicSlope_lt_iff_mul_lt
+#print axioms Mochizuki.Parabolic.FilteredFibreModel.induced_parabolicDegree_neg_of_strictlyStable
+#print axioms Mochizuki.Parabolic.FilteredFibreModel.quotient_parabolicDegree_pos_of_strictlyStable
+#print axioms Mochizuki.Parabolic.FilteredFibreModel.projectionEnergy_pos_of_strictlyStable_of_chernWeil
+#print axioms Mochizuki.Parabolic.FilteredFibreModel.positiveWeightPlane_strictlyStable
+#print axioms Mochizuki.Parabolic.FilteredFibreModel.positiveWeightPlane_coordinateLine_correction
+#print axioms Mochizuki.Parabolic.FilteredFibreModel.positiveWeightPlane_quotient_coordinateLine_degree

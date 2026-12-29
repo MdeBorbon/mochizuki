@@ -34,6 +34,7 @@ public import Mochizuki.Parabolic.VectorBundleSheaf
 public import Mochizuki.Parabolic.TwoChartBundle
 public import Mochizuki.Parabolic.ProjectiveLineBundle
 public import Mochizuki.Parabolic.StabilityArithmetic
+public import Mochizuki.Parabolic.SurfaceStability
 public import Mochizuki.Parabolic.LogConnectionLattice
 public import Mochizuki.Parabolic.LogarithmicForms
 public import Mochizuki.Parabolic.TwoCoordinateLogConnection
