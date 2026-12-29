@@ -271,3 +271,19 @@ example : traceTopCoeff testPrimitiveI.F = (pointwiseNormSq testPrimitiveI.F : �
 #print axioms Mochizuki.PrimitiveUnitaryForm.traceTopCoeff_eq_pointwiseNormSq
 #print axioms Mochizuki.matrixNormSq_nonneg
 #print axioms Mochizuki.matrixNormSq_eq_zero_iff
+
+/-! Multi-grade tests (Plan A). -/
+
+noncomputable def checkMultiFlags {a : ℝ} (ha : 0 < a) : Fin 2 → Flag V2 :=
+  fun j => Flag.twoStep (Submodule.span ℂ (checkTwoBasis '' {i : Fin 2 | i = j})) a ha
+
+noncomputable example {a : ℝ} (ha : 0 < a) :
+    Flag.MultiGr (checkMultiFlags ha) (fun j : Fin 2 => if j = 0 then (0 : ℝ) else a) ≃ₗ[ℂ]
+      Submodule.span ℂ (checkTwoBasis '' {i : Fin 2 |
+        ∀ j : Fin 2, (if i = j then (0 : ℝ) else a) = (if j = 0 then 0 else a)}) :=
+  Flag.multiGrEquivSpanExact (checkMultiFlags ha) checkTwoBasis
+    (fun j i => if i = j then 0 else a)
+    (fun _ => Flag.twoStep_isAdaptedBasis checkTwoBasis _ ha) _
+
+#print axioms Mochizuki.Flag.multiGrEquivSpanExact
+#print axioms Mochizuki.Flag.multiLower_eq_span_of_isAdaptedBasis
