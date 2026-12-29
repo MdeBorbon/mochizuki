@@ -28,3 +28,4 @@ public import Mochizuki.Parabolic.SurfaceBG
 public import Mochizuki.Parabolic.BidiscGrowth
 public import Mochizuki.Parabolic.RankOneBoundary
 public import Mochizuki.Parabolic.GluingFactor
+public import Mochizuki.Parabolic.GrowthQuantifiers

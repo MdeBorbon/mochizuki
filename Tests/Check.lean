@@ -542,3 +542,18 @@ end FlagChernChecks
 #print axioms Mochizuki.Parabolic.flagChernDatum_C
 #print axioms Mochizuki.Parabolic.flagChernDatum_diagTerm
 #print axioms Mochizuki.Parabolic.flagChernDatum_B
+
+/-! Parameterized growth quantifier normal forms (Plan D). -/
+
+#print axioms Mochizuki.growthCompactUniform_iff_locallyUniform
+#print axioms Mochizuki.growthCompactUniform_iff_locallyUniformStrong
+#print axioms Mochizuki.growthGlobalUniform_iff_compactUniform_of_isCompact
+#print axioms Mochizuki.growthFiberAt_iff_growthBoundAtZero
+#print axioms Mochizuki.growthFiberAt_iff_littleO
+#print axioms Mochizuki.growthFiberAt_iff_hasHolomorphicFactorAtZero
+#print axioms Mochizuki.GrowthCompactUniform.inv_zpow_mul
+#print axioms Mochizuki.GrowthCompactUniform.inv_zpow_eventually_lt
+#print axioms Mochizuki.GrowthLocallyUniform.inv_zpow_eventually_lt
+#print axioms Mochizuki.growthFiberwise_badFunction
+#print axioms Mochizuki.not_growthCompactUniform_badFunction
+#print axioms Mochizuki.growthCompactUniform_test_param_mul
