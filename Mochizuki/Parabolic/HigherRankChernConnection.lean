@@ -392,7 +392,7 @@ theorem gaugeTransform_unipotentPolyGauge_zero :
   rw [gaugeTransform, matrixDer_unipotentPolyGauge]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [unipotentPolyGauge, polyE12, Matrix.mul_apply, Fin.sum_univ_two]
+    simp [unipotentPolyGauge, polyE12]
 
 /-- The transformed coefficient is non-vacuous. -/
 theorem gaugeTransform_unipotentPolyGauge_ne_zero :
@@ -421,8 +421,7 @@ theorem curvature_unipotentPolyGauge_direct :
   rw [gaugeTransform_unipotentPolyGauge_zero]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [curvature, matrixDer, polyDeriv, polyE12, Matrix.mul_apply,
-      Fin.sum_univ_two]
+    simp [curvature, polyDeriv, polyE12]
 
 /-- The commutator term in the curvature is not identically zero:
 `[E₁₂,E₂₁] = diag(1,-1)`. -/
@@ -430,8 +429,7 @@ theorem curvature_polyE12_polyE21 :
     curvature polyDeriv polyDeriv polyE12 polyE21 = !![1, 0; 0, -1] := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [curvature, matrixDer, polyDeriv, polyE12, polyE21,
-      Matrix.mul_apply, Fin.sum_univ_two]
+    simp [curvature, matrixDer, polyDeriv, polyE12, polyE21]
 
 theorem curvature_polyE12_polyE21_ne_zero :
     curvature polyDeriv polyDeriv polyE12 polyE21 ≠ 0 := by
