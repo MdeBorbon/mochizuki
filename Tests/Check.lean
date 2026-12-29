@@ -358,13 +358,19 @@ example : chernCoeff (fun _ : ℂ => (1 : ℝ)) Complex.I = 0 := by
 
 /-! Local holomorphic section sheaf and gluing (Plan B). -/
 
-example : ∀ z ∈ (Set.univ : Set ℂ),
-    (holomorphicGlue (F := ℂ) isOpen_univ isOpen_univ
-      (⟨id, differentiableOn_id⟩ : holomorphicSections (E := ℂ) (F := ℂ) Set.univ)
-      (⟨id, differentiableOn_id⟩ : holomorphicSections (E := ℂ) (F := ℂ) Set.univ)
-      (by intro x _; rfl)).1 z = z := by
-  intro z _
-  exact holomorphicGlue_eq_left_on _ _ _ _ _ z (Set.mem_univ z)
+noncomputable def testSheafSection : holomorphicSections (E := ℂ) (F := ℂ) Set.univ :=
+  ⟨fun z => z.1, ⟨id, differentiableOn_id, fun _ => rfl⟩⟩
+
+example (z : ((Set.univ ∪ Set.univ : Set ℂ) : Set ℂ)) :
+    (holomorphicGlue isOpen_univ isOpen_univ testSheafSection testSheafSection
+      (by intro x; rfl)).1 z = z.1 := by
+  rcases z.2 with hz | hz
+  · have h := holomorphicGlue_apply_of_mem_left isOpen_univ isOpen_univ
+      testSheafSection testSheafSection (by intro x; rfl) hz
+    simpa [testSheafSection] using h
+  · have h := holomorphicGlue_apply_of_mem_right isOpen_univ isOpen_univ
+      testSheafSection testSheafSection (by intro x; rfl) hz
+    simpa [testSheafSection] using h
 
 #print axioms Mochizuki.holomorphicGlue
 #print axioms Mochizuki.eq_holomorphicGlue_on
