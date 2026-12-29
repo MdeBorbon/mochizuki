@@ -310,3 +310,16 @@ noncomputable example {a : ℝ} (ha : 0 < a) :
 #print axioms Mochizuki.weightedSectionGrowth_iff_growthBoundAtZero
 #print axioms Mochizuki.weightedSectionGrowth_iff_hasHolomorphicFactor
 #print axioms Mochizuki.weightedSectionGrowth_hasHolomorphicFactor
+
+
+/-! Local rank-one Chern connection sign check (Plan B). -/
+
+example : chernCoeff (rankOneMetric 1) 1 = 1 := by
+  simpa using chernCoeff_rankOneMetric (a := 1) (z := 1) one_ne_zero
+
+example : chernCoeff (fun _ : ℂ => (1 : ℝ)) Complex.I = 0 := by
+  simp
+
+#print axioms Mochizuki.chernCoeff_rankOneMetric
+#print axioms Mochizuki.partialZ_rankOneMetric_cast
+#print axioms Mochizuki.chernCoeff_const

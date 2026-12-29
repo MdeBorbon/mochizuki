@@ -15,3 +15,4 @@ public import Mochizuki.Parabolic.MeasureEnergy
 public import Mochizuki.Parabolic.ChernData
 public import Mochizuki.Parabolic.RankCombinatorics
 public import Mochizuki.Parabolic.GrowthLattice
+public import Mochizuki.Parabolic.ChernChart
