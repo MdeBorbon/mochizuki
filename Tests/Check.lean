@@ -333,3 +333,7 @@ example : chernCoeff (fun _ : ℂ => (1 : ℝ)) Complex.I = 0 := by
 #print axioms Mochizuki.Parabolic.ChernLaws.parB_of_refines
 #print axioms Mochizuki.Parabolic.ChernLaws.parB_eq_half_cup_parC_parC_rankOne
 #print axioms Mochizuki.Parabolic.ChernLaws.half_ordered_eq_unordered
+
+#print axioms Mochizuki.PrimitiveUnitaryForm.pointwiseNormSq_nonneg
+#print axioms Mochizuki.PrimitiveUnitaryForm.pointwiseNormSq_eq_zero_iff
+#print axioms Mochizuki.PrimitiveUnitaryForm.traceTopCoeff_eq_zero_iff

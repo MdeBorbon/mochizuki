@@ -146,4 +146,82 @@ theorem PrimitiveUnitaryForm.traceTopCoeff_eq_pointwiseNormSq (P : PrimitiveUnit
   push_cast
   ring
 
+theorem PrimitiveUnitaryForm.pointwiseNormSq_nonneg (P : PrimitiveUnitaryForm r) :
+    0 ≤ pointwiseNormSq P.F := by
+  unfold pointwiseNormSq
+  have h01 := matrixNormSq_nonneg (P.F 0 1)
+  have h02 := matrixNormSq_nonneg (P.F 0 2)
+  have h03 := matrixNormSq_nonneg (P.F 0 3)
+  have h12 := matrixNormSq_nonneg (P.F 1 2)
+  have h13 := matrixNormSq_nonneg (P.F 1 3)
+  have h23 := matrixNormSq_nonneg (P.F 2 3)
+  linarith
+
+theorem PrimitiveUnitaryForm.pointwiseNormSq_eq_zero_iff (P : PrimitiveUnitaryForm r) :
+    pointwiseNormSq P.F = 0 ↔ ∀ i j : Fin 4, P.F i j = 0 := by
+  constructor
+  · intro h
+    unfold pointwiseNormSq at h
+    have h01n := matrixNormSq_nonneg (P.F 0 1)
+    have h02n := matrixNormSq_nonneg (P.F 0 2)
+    have h03n := matrixNormSq_nonneg (P.F 0 3)
+    have h12n := matrixNormSq_nonneg (P.F 1 2)
+    have h13n := matrixNormSq_nonneg (P.F 1 3)
+    have h23n := matrixNormSq_nonneg (P.F 2 3)
+    have h01 : matrixNormSq (P.F 0 1) = 0 := by linarith
+    have h02 : matrixNormSq (P.F 0 2) = 0 := by linarith
+    have h03 : matrixNormSq (P.F 0 3) = 0 := by linarith
+    have h12 : matrixNormSq (P.F 1 2) = 0 := by linarith
+    have h13 : matrixNormSq (P.F 1 3) = 0 := by linarith
+    have h23 : matrixNormSq (P.F 2 3) = 0 := by linarith
+    have z01 := (matrixNormSq_eq_zero_iff (P.F 0 1)).mp h01
+    have z02 := (matrixNormSq_eq_zero_iff (P.F 0 2)).mp h02
+    have z03 := (matrixNormSq_eq_zero_iff (P.F 0 3)).mp h03
+    have z12 := (matrixNormSq_eq_zero_iff (P.F 1 2)).mp h12
+    have z13 := (matrixNormSq_eq_zero_iff (P.F 1 3)).mp h13
+    have z23 := (matrixNormSq_eq_zero_iff (P.F 2 3)).mp h23
+    have zii : ∀ i : Fin 4, P.F i i = 0 := by
+      intro i
+      have hh : P.F i i = -P.F i i := P.skew i i
+      have hadd : P.F i i + P.F i i = 0 := (add_eq_zero_iff_eq_neg).mpr hh
+      have h2 : (2 : ℂ) • P.F i i = 0 := by
+        rw [two_smul]
+        exact hadd
+      ext a b
+      have hentry : (2 : ℂ) * P.F i i a b = 0 := by
+        have := congrFun (congrFun h2 a) b
+        simpa using this
+      exact (mul_eq_zero.mp hentry).resolve_left (by norm_num)
+    have z10 : P.F 1 0 = 0 := by rw [P.skew 0 1, z01]; simp
+    have z20 : P.F 2 0 = 0 := by rw [P.skew 0 2, z02]; simp
+    have z30 : P.F 3 0 = 0 := by rw [P.skew 0 3, z03]; simp
+    have z21 : P.F 2 1 = 0 := by rw [P.skew 1 2, z12]; simp
+    have z31 : P.F 3 1 = 0 := by rw [P.skew 1 3, z13]; simp
+    have z32 : P.F 3 2 = 0 := by rw [P.skew 2 3, z23]; simp
+    have z00 := zii 0
+    have z11 := zii 1
+    have z22 := zii 2
+    have z33 := zii 3
+    intro i j
+    fin_cases i <;> fin_cases j <;> assumption
+  · intro h
+    have h01 := h 0 1
+    have h02 := h 0 2
+    have h03 := h 0 3
+    have h12 := h 1 2
+    have h13 := h 1 3
+    have h23 := h 2 3
+    simp [pointwiseNormSq, matrixNormSq, h01, h02, h03, h12, h13, h23]
+
+theorem PrimitiveUnitaryForm.traceTopCoeff_eq_zero_iff (P : PrimitiveUnitaryForm r) :
+    traceTopCoeff P.F = 0 ↔ ∀ i j : Fin 4, P.F i j = 0 := by
+  rw [P.traceTopCoeff_eq_pointwiseNormSq]
+  constructor
+  · intro h
+    exact P.pointwiseNormSq_eq_zero_iff.mp (by exact_mod_cast h)
+  · intro h
+    rw [P.pointwiseNormSq_eq_zero_iff.mpr h]
+    simp
+
+
 end Mochizuki
