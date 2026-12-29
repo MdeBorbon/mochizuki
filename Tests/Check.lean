@@ -395,3 +395,10 @@ example (z : ((Set.univ ∪ Set.univ : Set ℂ) : Set ℂ)) :
 #print axioms Mochizuki.logNabla_smul
 #print axioms Mochizuki.logResidue_shift
 #print axioms Mochizuki.differentiableAt_logCoeff_sub_iff
+
+
+/-! One-coordinate logarithmic forms and residue invariance (Plan B). -/
+
+#print axioms Mochizuki.deriv_simpleZeroCoord_zero
+#print axioms Mochizuki.logResidue_pullback
+#print axioms Mochizuki.logForm_coordinate_change
