@@ -746,3 +746,21 @@ end VectorBundleChecks
 #print axioms Mochizuki.realPolynomial_rankOne_solvesTracePoisson
 #print axioms Mochizuki.realPolynomial_rankOne_correctedContraction
 #print axioms Mochizuki.unitInterval_scaledMetric_bounds
+
+/-! Plan E Proposition 6.1 parameter assembly and examples. -/
+
+#print axioms Mochizuki.Prop61.extendedGap_pos
+#print axioms Mochizuki.Prop61.extendedGap_le_one
+#print axioms Mochizuki.Prop61.exists_interior_cut
+#print axioms Mochizuki.Prop61.cutWeight_add_intCast
+#print axioms Mochizuki.Prop61.extendedGap_activeLevels_insertLevel
+#print axioms Mochizuki.Prop61.exists_reciprocal_epsilon_extendedGap
+#print axioms Mochizuki.Prop61.gradedSemisimple_zero
+#print axioms Mochizuki.Prop61.ZeroHiggsProp61Data.nonAnalytic_hypotheses
+#print axioms Mochizuki.Prop61.einsteinConstant_eq_zero_of_degree_eq_zero
+#print axioms Mochizuki.Prop61.positiveFlag_activeLevels
+#print axioms Mochizuki.Prop61.zeroWeightFlag_activeLevels
+#print axioms Mochizuki.Prop61.extendedGap_positive_example
+#print axioms Mochizuki.Prop61.extendedGap_zero_example
+#print axioms Mochizuki.Prop61.positiveData_gapCondition
+#print axioms Mochizuki.Prop61.positiveData_nonAnalyticWitness
