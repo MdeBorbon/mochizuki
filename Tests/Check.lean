@@ -89,3 +89,82 @@ example {a : ℝ} (ha : 0 < a) (u : ℂ) :
 
 #print axioms Mochizuki.Flag.gradedAction_iff_gradedMap
 #print axioms Mochizuki.Flag.twoStep_gradedAction_iff
+
+/-! Double-grade tests (Plan A). -/
+
+abbrev checkLineX : Submodule ℂ V2 := LinearMap.ker (LinearMap.snd ℂ ℂ ℂ)
+abbrev checkLineY : Submodule ℂ V2 := LinearMap.ker (LinearMap.fst ℂ ℂ ℂ)
+abbrev checkDiag : Submodule ℂ V2 :=
+  LinearMap.ker ((LinearMap.fst ℂ ℂ ℂ) - (LinearMap.snd ℂ ℂ ℂ))
+
+lemma mem_checkLineX (z : V2) : z ∈ checkLineX ↔ z.2 = 0 := by
+  simp [checkLineX, LinearMap.mem_ker, LinearMap.snd_apply]
+lemma mem_checkLineY (z : V2) : z ∈ checkLineY ↔ z.1 = 0 := by
+  simp [checkLineY, LinearMap.mem_ker, LinearMap.fst_apply]
+lemma mem_checkDiag (z : V2) : z ∈ checkDiag ↔ z.1 = z.2 := by
+  simp [checkDiag, LinearMap.mem_ker, sub_eq_zero]
+
+lemma checkLineX_ne_checkLineY : checkLineX ≠ checkLineY := by
+  intro h
+  have : ((1, 0) : V2) ∈ checkLineY := by rw [← h]; exact (mem_checkLineX _).mpr rfl
+  exact one_ne_zero ((mem_checkLineY _).mp this)
+
+lemma checkLineX_ne_checkDiag : checkLineX ≠ checkDiag := by
+  intro h
+  have : ((1, 1) : V2) ∈ checkLineX := by rw [h]; exact (mem_checkDiag _).mpr rfl
+  exact one_ne_zero ((mem_checkLineX _).mp this)
+
+lemma checkLineY_ne_checkDiag : checkLineY ≠ checkDiag := by
+  intro h
+  have : ((1, 1) : V2) ∈ checkLineY := by rw [h]; exact (mem_checkDiag _).mpr rfl
+  exact one_ne_zero ((mem_checkLineY _).mp this)
+
+def checkIsCoordLine (b : Module.Basis (Fin 2) ℂ V2) (L : Submodule ℂ V2) : Prop :=
+  L = Submodule.span ℂ {b 0} ∨ L = Submodule.span ℂ {b 1}
+
+example (b : Module.Basis (Fin 2) ℂ V2) :
+    ¬ (checkIsCoordLine b checkLineX ∧ checkIsCoordLine b checkLineY ∧
+      checkIsCoordLine b checkDiag) := by
+  rintro ⟨hX, hY, hD⟩
+  rcases hX with hX | hX
+  · rcases hY with hY | hY
+    · exact checkLineX_ne_checkLineY (hX.trans hY.symm)
+    · rcases hD with hD | hD
+      · exact checkLineX_ne_checkDiag (hX.trans hD.symm)
+      · exact checkLineY_ne_checkDiag (hY.trans hD.symm)
+  · rcases hY with hY | hY
+    · rcases hD with hD | hD
+      · exact checkLineY_ne_checkDiag (hY.trans hD.symm)
+      · exact checkLineX_ne_checkDiag (hX.trans hD.symm)
+    · exact checkLineX_ne_checkLineY (hX.trans hY.symm)
+
+example {a : ℝ} (ha : 0 < a) :
+    ∑ t ∈ (Flag.twoStep checkLineX a ha).levels,
+      Module.finrank ℂ ((Flag.twoStep checkLineX a ha).Gr t) = 2 := by
+  rw [Flag.sum_gradedRank_levels]
+  simp [Module.finrank_prod]
+
+example {a : ℝ} (ha : 0 < a) :
+    ∑ t ∈ (Flag.twoStep (⊤ : Submodule ℂ V2) a ha).levels,
+      Module.finrank ℂ ((Flag.twoStep (⊤ : Submodule ℂ V2) a ha).Gr t) = 2 := by
+  rw [Flag.sum_gradedRank_levels]
+  simp [Module.finrank_prod]
+
+example {a : ℝ} (ha : 0 < a) :
+    ∑ t ∈ (Flag.twoStep (⊥ : Submodule ℂ V2) a ha).levels,
+      Module.finrank ℂ ((Flag.twoStep (⊥ : Submodule ℂ V2) a ha).Gr t) = 2 := by
+  rw [Flag.sum_gradedRank_levels]
+  simp [Module.finrank_prod]
+
+noncomputable example {a : ℝ} (ha : 0 < a) :
+    (Flag.twoStep checkLineX a ha).DoubleGr (Flag.twoStep checkLineY a ha) 0 a ≃ₗ[ℂ]
+      (Flag.twoStep checkLineY a ha).DoubleGr (Flag.twoStep checkLineX a ha) a 0 :=
+  Flag.doubleGrComm _ _ 0 a
+
+noncomputable example {a : ℝ} (ha : 0 < a) :
+    (Flag.twoStep checkLineX a ha).DoubleGr (Flag.twoStep (⊤ : Submodule ℂ V2) a ha) 0 a ≃ₗ[ℂ]
+      (Flag.twoStep (⊤ : Submodule ℂ V2) a ha).DoubleGr (Flag.twoStep checkLineX a ha) a 0 :=
+  Flag.doubleGrComm _ _ 0 a
+
+#print axioms Mochizuki.Flag.doubleGrComm
+#print axioms Mochizuki.Flag.sum_gradedRank_levels

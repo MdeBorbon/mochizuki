@@ -21,9 +21,15 @@ The build was reproduced on the committed Lean 4.37 toolchain after fetching the
 
 The new `#print axioms` reports in [Tests/Check.lean](Tests/Check.lean) for `Flag.gradedAction_iff_gradedMap` and `Flag.twoStep_gradedAction_iff` depend only on `propext`, `Classical.choice`, and `Quot.sound`. Matrix tests in the same file check on $\mathbb C^2$ with initial line $\ker(\mathrm{snd})$ that the matrix with columns $(0,0)$ and $(u,a)$ (for $a>0$) induces the graded action and has kernel the initial line and trace $a$, independently of $u$; a matrix with nonzero first column is rejected.
 
+New module [DoubleGrade.lean](Mochizuki/Parabolic/DoubleGrade.lean) provides `Flag.doubleStep`, `Flag.doubleLower`, `Flag.DoubleGr`, `Flag.doubleGrMk`, symmetry `Flag.doubleGrComm` up to linear equivalence, `Flag.gradedRank`, `Flag.doubleRank`, `Flag.gradedRank_add_finrank_lower`, and the telescoping identity `Flag.sum_gradedRank_levels`:
+`∑ t ∈ F.levels, finrank (F.Gr t) = finrank V` for finite-dimensional `V`.
+Tests cover the zero initial space, full initial/repeated-weight plane, two transverse flags, a nested pair, and three distinct lines in $\mathbb C^2$ with no common coordinate splitting. Axiom reports for `Flag.doubleGrComm` and `Flag.sum_gradedRank_levels` use only the three standard axioms.
+
+Remaining in Plan A: a general common-adapted-basis computation of `DoubleGr` (and its finite-family version, double rank additivity over pairs, and the general finite-family stratum statement) is not yet implemented. The single-variable punctured-disc removable-singularity/factorization lemma is in progress with the Ultramath swarm and has not yet been integrated or verified in the repository.
+
 ## First assignment
 
-The first four items are complete. Item 5 is in progress: the single-variable punctured-disc removable-singularity/factorization lemma is being developed with the Ultramath swarm and has not yet been integrated or verified in the repository.
+The first four items are complete. Item 5 is in progress.
 
 
 ## Independent tasks if several workers are available

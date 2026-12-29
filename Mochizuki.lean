@@ -4,3 +4,4 @@ public import Mochizuki.Parabolic.LatticeOrder
 public import Mochizuki.Parabolic.Residue
 public import Mochizuki.Parabolic.Flag
 public import Mochizuki.Parabolic.GradedMap
+public import Mochizuki.Parabolic.DoubleGrade
