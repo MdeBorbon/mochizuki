@@ -636,3 +636,12 @@ end VectorBundleChecks
 #print axioms Mochizuki.finGrowthBoundAtZero_coordinateMonomial_mul_iff
 #print axioms Mochizuki.multiWeightedSectionGrowth_monomial_shift
 #print axioms Mochizuki.multiLatticeFactor_monomial_shift
+
+/-! Projective-line two-chart line bundle section model (Plan B exit test). -/
+
+#print axioms Mochizuki.projLineSections
+#print axioms Mochizuki.projLineSections_compat
+#print axioms Mochizuki.projLineMonomialSection
+#print axioms Mochizuki.projLineMonomialSection_zero_ne
+#print axioms Mochizuki.projLineLinearSectionMap
+#print axioms Mochizuki.projLineLinearSectionMap_injective
