@@ -1314,3 +1314,51 @@ example (m : ℕ) (j : Fin (m + 1)) :
 #print axioms Mochizuki.projLineSections_finrank_nat
 #print axioms Mochizuki.projLinePolynomialToSection_monomial
 #print axioms Mochizuki.projLinePolynomialCoeffMap_monomial
+
+/-! Higher-rank chart connections, gauge and curvature laws (Plan B.3/B.5). -/
+
+example : Mochizuki.gaugeTransform Mochizuki.polyDeriv Mochizuki.unipotentPolyGauge 0 =
+    Mochizuki.polyE12 :=
+  Mochizuki.gaugeTransform_unipotentPolyGauge_zero
+
+example : Mochizuki.curvature Mochizuki.polyDeriv Mochizuki.polyDeriv
+    Mochizuki.polyE12 Mochizuki.polyE21 = !![1, 0; 0, -1] :=
+  Mochizuki.curvature_polyE12_polyE21
+
+example (z : ℂ) : matrixAt Mochizuki.analyticE12 z 0 1 = 1 := by
+  simp [Mochizuki.analyticE12, matrixAt]
+
+#print axioms Mochizuki.ChartDerivation
+#print axioms Mochizuki.MatrixGauge
+#print axioms Mochizuki.MatrixGauge.comp
+#print axioms Mochizuki.matrixDer
+#print axioms Mochizuki.matrixDer_mul
+#print axioms Mochizuki.matrixDer_inv
+#print axioms Mochizuki.gaugeTransform
+#print axioms Mochizuki.gaugeTransform_comp
+#print axioms Mochizuki.curvature
+#print axioms Mochizuki.curvature_gauge
+#print axioms Mochizuki.curvature_gauge_eq_zero
+#print axioms Mochizuki.MatrixFrameChange.gaugeAt
+#print axioms Mochizuki.MatrixFrameChange.gaugeAt_comp
+#print axioms Mochizuki.MetricCompatible
+#print axioms Mochizuki.SkewHermitian
+#print axioms Mochizuki.metricCompatible_identity
+#print axioms Mochizuki.skewHermitian_conjugate
+#print axioms Mochizuki.skewHermitian_imaginaryDiagonal
+#print axioms Mochizuki.curvature_unitaryFlat
+#print axioms Mochizuki.polyDeriv
+#print axioms Mochizuki.unipotentPolyGauge
+#print axioms Mochizuki.matrixDer_unipotentPolyGauge
+#print axioms Mochizuki.gaugeTransform_unipotentPolyGauge_zero
+#print axioms Mochizuki.gaugeTransform_unipotentPolyGauge_ne_zero
+#print axioms Mochizuki.curvature_unipotentPolyGauge
+#print axioms Mochizuki.curvature_polyE12_polyE21
+#print axioms Mochizuki.curvature_polyE12_polyE21_ne_zero
+#print axioms Mochizuki.diagonalChernCoeff
+#print axioms Mochizuki.matrixAt_diagonalChernCoeff
+#print axioms Mochizuki.matrixAt_diagonalChernCoeff_rankOneMetric
+#print axioms Mochizuki.chartConnection
+#print axioms Mochizuki.chartConnection_mul
+#print axioms Mochizuki.unipotentHolomorphic
+#print axioms Mochizuki.chartConnection_unipotentHolomorphic_gauge
