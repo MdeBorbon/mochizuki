@@ -722,3 +722,8 @@ end VectorBundleChecks
 #print axioms Mochizuki.twoComponent_lattice_and_connection
 #print axioms Mochizuki.twoComponent_residuePair_shift
 #print axioms Mochizuki.twoComponent_lattice_and_connection_zero_weight
+
+/-! Compact-parameter global removable theorem (Plan D synthesis). -/
+
+#print axioms Mochizuki.exists_localFactorAt_of_growthLocallyUniformStrong
+#print axioms Mochizuki.exists_uniform_factor_on_compact

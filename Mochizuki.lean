@@ -39,6 +39,7 @@ public import Mochizuki.Parabolic.BidiscGrowth
 public import Mochizuki.Parabolic.TwoVariableBoundaryBridge
 public import Mochizuki.Parabolic.BidiscWeightedLattice
 public import Mochizuki.Parabolic.TwoComponentBoundary
+public import Mochizuki.Parabolic.ParameterizedRemovableCompact
 public import Mochizuki.Parabolic.RankOneBoundary
 public import Mochizuki.Parabolic.GluingFactor
 public import Mochizuki.Parabolic.GrowthQuantifiers
