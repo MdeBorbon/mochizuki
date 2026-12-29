@@ -612,3 +612,10 @@ end VectorBundleChecks
 #print axioms Mochizuki.hasFinHolomorphicFactorAtZero_updateCoordinateAxes
 #print axioms Mochizuki.negative_coordinateMonomial_growth
 #print axioms Mochizuki.fractional_coordinateMonomial_factor
+
+/-! Intersection of one-component growth lattices with the original extension (Plan C). -/
+
+#print axioms Mochizuki.HasHolomorphicExtensionAtZero.holomorphicOnPuncturedAtZero
+#print axioms Mochizuki.growthBoundAtZero_of_holomorphicOnBall_of_nonpos
+#print axioms Mochizuki.weightedSectionGrowth_inter_holomorphic_iff
+#print axioms Mochizuki.weightedSectionGrowth_inter_holomorphic_exponent
