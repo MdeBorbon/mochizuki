@@ -935,3 +935,42 @@ example : Function.Injective Mochizuki.Parabolic.LogResidueModel.regularToLog âˆ
 #print axioms Mochizuki.Parabolic.LogResidueModel.evalPoly2_swap
 #print axioms Mochizuki.Parabolic.LogResidueModel.originResidue_eq_logResidue2
 #print axioms Mochizuki.Parabolic.LogResidueModel.sampleForm_residue_ne_zero
+
+/-! Rank-two chart transition and connection calculus (Plan B.3/B.5). -/
+
+example : matrixAt Mochizuki.RankTwoChart.rankTwoTransition.G (1 : â„‚) =
+    !![1, 0; 0, 1] :=
+  Mochizuki.RankTwoChart.matrixAt_rankTwoTransition 1
+
+example : Mochizuki.RankTwoChart.curvature Mochizuki.RankTwoChart.nonflatFirst
+    Mochizuki.RankTwoChart.nonflatSecond (0, 0) = !![1, 0; 0, -1] :=
+  Mochizuki.RankTwoChart.curvature_nonflat (0, 0)
+
+example : Mochizuki.RankTwoChart.StandardMetricCompatible
+    (Mochizuki.RankTwoChart.flatFirst (0, 0)) :=
+  Mochizuki.RankTwoChart.flatFirst_metric (0, 0)
+
+#print axioms Mochizuki.RankTwoChart.matrixDeriv
+#print axioms Mochizuki.RankTwoChart.vectorDeriv
+#print axioms Mochizuki.RankTwoChart.nablaWith
+#print axioms Mochizuki.RankTwoChart.gaugeCoeff
+#print axioms Mochizuki.RankTwoChart.nablaWith_gaugeCoeff
+#print axioms Mochizuki.RankTwoChart.curvature
+#print axioms Mochizuki.RankTwoChart.curvature_constantGauge
+#print axioms Mochizuki.RankTwoChart.connectionCurvature_eq_curvature_mulVec
+#print axioms Mochizuki.RankTwoChart.curvature_nonflat
+#print axioms Mochizuki.RankTwoChart.curvature_nonflat_ne_zero
+#print axioms Mochizuki.RankTwoChart.curvature_flat
+#print axioms Mochizuki.RankTwoChart.IsSkewHermitian
+#print axioms Mochizuki.RankTwoChart.StandardMetricCompatible
+#print axioms Mochizuki.RankTwoChart.StandardMetricCompatible.of_skew
+#print axioms Mochizuki.RankTwoChart.isSkewHermitian_constantGauge
+#print axioms Mochizuki.RankTwoChart.rankTwoTransition
+#print axioms Mochizuki.RankTwoChart.matrixAt_rankTwoTransition
+#print axioms Mochizuki.RankTwoChart.matrixAt_rankTwoTransition_inv
+#print axioms Mochizuki.RankTwoChart.matrixAt_rankTwoTransition_comp
+#print axioms Mochizuki.RankTwoChart.transformedFirstSection_ne_zero
+#print axioms Mochizuki.RankTwoChart.connectionCurvature_nonflat_constSection
+#print axioms Mochizuki.RankTwoChart.nablaWith_constantGauge_swap
+#print axioms Mochizuki.RankTwoChart.curvature_nonflat_swap_ne_zero
+#print axioms Mochizuki.RankTwoChart.flatFirst_swap_metric
