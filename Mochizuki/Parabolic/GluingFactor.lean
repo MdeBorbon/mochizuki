@@ -53,10 +53,12 @@ def zDiscProd (ρ : ℝ) (U : Set E) : Set (ℂ × E) :=
 def puncturedZDiscProd (ρ : ℝ) (U : Set E) : Set (ℂ × E) :=
   (Metric.ball (0 : ℂ) ρ \ {0}) ×ˢ U
 
+omit [NormedAddCommGroup E] [NormedSpace ℂ E] in
 lemma mem_zDiscProd {ρ : ℝ} {U : Set E} {p : ℂ × E} :
     p ∈ zDiscProd ρ U ↔ p.1 ∈ Metric.ball (0 : ℂ) ρ ∧ p.2 ∈ U :=
   Set.mem_prod
 
+omit [NormedAddCommGroup E] [NormedSpace ℂ E] in
 lemma mem_puncturedZDiscProd {ρ : ℝ} {U : Set E} {p : ℂ × E} :
     p ∈ puncturedZDiscProd ρ U ↔
       p.1 ∈ Metric.ball (0 : ℂ) ρ ∧ p.1 ≠ 0 ∧ p.2 ∈ U := by
@@ -84,7 +86,7 @@ def restrict (d : LocalFactor f N ρ U) {ρ' : ℝ} {U' : Set E}
   g := d.g
   pos_radius := hρ'
   isOpen_param := hUopen
-  holo := d.holo.mono (fun p hp => ⟨Metric.ball_subset_ball hρ hp.1, hU hp.2⟩)
+  holo := d.holo.mono (fun _p hp => ⟨Metric.ball_subset_ball hρ hp.1, hU hp.2⟩)
   eq_on_punctured := fun z w hz hz0 hw =>
     d.eq_on_punctured z w (Metric.ball_subset_ball hρ hz) hz0 (hU hw)
 
@@ -320,7 +322,7 @@ theorem exists_uniform_glue_of_compact
     intro i hi
     dsimp only [r]
     have h : t.Nonempty := ⟨i, hi⟩
-    simp only [dif_pos h]
+    simp only [dite_eq_left h]
     exact Finset.inf'_le (fun j => ρs j) hi
   let U' : t → Set E := fun i => U i.1
   let d' : ∀ i : t, LocalFactor f N r (U' i) := fun i =>
