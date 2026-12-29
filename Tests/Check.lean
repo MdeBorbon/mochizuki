@@ -804,3 +804,23 @@ end VectorBundleChecks
 #print axioms Mochizuki.metricWeightedGrowth_iff_of_simpsonExistence
 #print axioms Mochizuki.flatZeroHiggsSimpsonOutput
 #print axioms Mochizuki.flatZeroHiggsSimpsonExistence
+
+/-! Two-chart Cartier divisor line bundles (Plan B/C divisor twists). -/
+
+example : (originCartierSection.1.2.1 ⟨1, by simp [originCartierData]⟩ : ℂ) = 1 :=
+  originCartierSection_second_one
+
+example : originCartierData.unit 2 = 2 := rfl
+
+#print axioms Mochizuki.CartierTwoChartData.transition
+#print axioms Mochizuki.CartierTwoChartData.transition_matrixAt
+#print axioms Mochizuki.CartierTwoChartData.cartierLineSections
+#print axioms Mochizuki.CartierTwoChartData.mem_cartierLineSections_iff
+#print axioms Mochizuki.CartierTwoChartData.lineSections_transition
+#print axioms Mochizuki.CartierTwoChartData.lineSections_apply_overlap
+#print axioms Mochizuki.CartierTwoChartData.lineSections_relation
+#print axioms Mochizuki.CartierTwoChartData.lineSections_quotient_eq
+#print axioms Mochizuki.originCartierData
+#print axioms Mochizuki.originCartierSection
+#print axioms Mochizuki.originCartierSection_second_one
+#print axioms Mochizuki.originCartierSection_nonzero

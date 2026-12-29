@@ -53,3 +53,4 @@ public import Mochizuki.Parabolic.GrowthQuantifiers
 public import Mochizuki.Parabolic.CoordinateIteration
 public import Mochizuki.Parabolic.MultiVariableRemovable
 public import Mochizuki.Parabolic.MultiIndexLattice
+public import Mochizuki.Parabolic.CartierDivisor
