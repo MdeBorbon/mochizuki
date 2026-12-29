@@ -1163,3 +1163,57 @@ example : (Mochizuki.TwoChartLineMetric.singular 2 (1 / 2)).pos1 (by norm_num : 
 #print axioms Mochizuki.singular_mul_singular_h0
 #print axioms Mochizuki.singular_mul_singular_h1
 #print axioms Mochizuki.singular_mul_singular_off
+
+/-! Two-chart blow-up of the affine plane at the origin (Plan G/H local geometry). -/
+
+example : Mochizuki.Blowup.transitionVU (Mochizuki.Blowup.transitionUV (3, 2)) = (3, 2) := by
+  have h := Mochizuki.Blowup.transitionVU_transitionUV (3, 2) (by norm_num)
+  simpa using h
+
+example : Mochizuki.Blowup.exceptionalFiber =
+    Set.range (fun v : ℂ => Mochizuki.Blowup.exceptionalPointFinite v) ∪
+      {Mochizuki.Blowup.exceptionalPointInfinity} := by
+  ext x
+  constructor
+  · intro hx
+    rcases Mochizuki.Blowup.exceptionalFiber_eq_finite_or_infinity hx with ⟨v, hv⟩ | h
+    · exact Or.inl ⟨v, hv.symm⟩
+    · exact Or.inr h
+  · rintro (⟨v, rfl⟩ | rfl)
+    · exact Mochizuki.Blowup.exceptionalPointFinite_mem v
+    · exact Mochizuki.Blowup.exceptionalPointInfinity_mem
+
+example : Mochizuki.Blowup.coordinateJacobian Mochizuki.Blowup.chartUBlowdown (0, 2) = 0 := by
+  rw [Mochizuki.Blowup.coordinateJacobian_chartUBlowdown]
+
+#print axioms Mochizuki.Blowup.transitionUV
+#print axioms Mochizuki.Blowup.transitionVU
+#print axioms Mochizuki.Blowup.transitionVU_transitionUV
+#print axioms Mochizuki.Blowup.transitionUV_transitionVU
+#print axioms Mochizuki.Blowup.chartUBlowdown_transitionUV
+#print axioms Mochizuki.Blowup.differentiableOn_transitionUV
+#print axioms Mochizuki.Blowup.mkU_eq_mkV
+#print axioms Mochizuki.Blowup.mkU_injective
+#print axioms Mochizuki.Blowup.blowdown
+#print axioms Mochizuki.Blowup.mem_exceptionalFiber_mkU
+#print axioms Mochizuki.Blowup.exceptionalFiber_eq_finite_or_infinity
+#print axioms Mochizuki.Blowup.blowdownEquivComplement
+#print axioms Mochizuki.Blowup.exceptionalEquation_glue
+#print axioms Mochizuki.Blowup.conormal_restriction_O1
+#print axioms Mochizuki.Blowup.normal_restriction_Ominus1
+#print axioms Mochizuki.Blowup.conormalSectionO1_ne_zero
+#print axioms Mochizuki.Blowup.StrictTransformData
+#print axioms Mochizuki.Blowup.StrictTransformData.mem_strictTransformU_iff_pullback_of_ne_zero
+#print axioms Mochizuki.Blowup.StrictTransformData.exists_exceptional_not_mem_strictTransform_of_exact
+#print axioms Mochizuki.Blowup.lineCurve_strictTransform_intersection
+#print axioms Mochizuki.Blowup.twoLinesCurve_exact
+#print axioms Mochizuki.Blowup.cuspCurve_exact
+#print axioms Mochizuki.Blowup.nodeCurve_exact
+#print axioms Mochizuki.Blowup.pullback_maximalIdeal_principal
+#print axioms Mochizuki.Blowup.hasFDerivAt_chartUBlowdown
+#print axioms Mochizuki.Blowup.fderiv_chartUBlowdown_apply
+#print axioms Mochizuki.Blowup.stdArea_fderiv_chartUBlowdown
+#print axioms Mochizuki.Blowup.coordinateJacobian_chartUBlowdown
+#print axioms Mochizuki.Blowup.coordinateJacobian_glue
+#print axioms Mochizuki.Blowup.coordinateJacobian_chartUBlowdown_eq_zero_iff
+#print axioms Mochizuki.Blowup.fderiv_chartUBlowdown_injective_of_ne_zero

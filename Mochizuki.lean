@@ -65,3 +65,6 @@ public import Mochizuki.Parabolic.ParabolicComparison
 public import Mochizuki.Parabolic.SncLogCotangent
 public import Mochizuki.Parabolic.SncLogAnalytic
 public import Mochizuki.Parabolic.SingularMetricGluing
+public import Mochizuki.Parabolic.BlowupCharts
+public import Mochizuki.Parabolic.BlowupCurves
+public import Mochizuki.Parabolic.BlowupRamification
