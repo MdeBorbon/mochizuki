@@ -419,3 +419,8 @@ example (z : ((Set.univ ∪ Set.univ : Set ℂ) : Set ℂ)) :
 #print axioms Mochizuki.MultiVariableTests.hasBidiscHolomorphicFactorAtZero_zpow_mul_zpow
 #print axioms Mochizuki.MultiVariableTests.negative_monomial_arbitrary_axes
 #print axioms Mochizuki.MultiVariableTests.not_hasBidiscHolomorphicFactorAtZero_normRpowCounterexample
+
+/-! Rank-one boundary packaging (Plan D / PK Definition 5.1(iii)). -/
+
+#print axioms Mochizuki.rankOne_growth_lattice_iff
+#print axioms Mochizuki.rankOne_lattice_and_connection

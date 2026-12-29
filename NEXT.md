@@ -51,7 +51,7 @@ New module [SurfaceEnergy.lean](Mochizuki/Parabolic/SurfaceEnergy.lean) begins P
 
 ## Multi-variable boundary (Plan D, in progress)
 
-[MultiGrade.lean](Mochizuki/Parabolic/MultiGrade.lean) and the accepted statement/test layer [BidiscGrowth.lean](Mochizuki/Parabolic/BidiscGrowth.lean) define the exact punctured-bidisc quantifiers `BidiscGrowthBoundAtZero` and `HasBidiscHolomorphicFactorAtZero`, prove monomial factorization examples, arbitrary-axis update invariance, and scalar/bidisc `|z|^{-1/2}` obstructions. The general analytic existence theorem for two variables and the parameterized one-variable lemma are still open and being worked by Ultramath.
+[MultiGrade.lean](Mochizuki/Parabolic/MultiGrade.lean) and the accepted statement/test layer [BidiscGrowth.lean](Mochizuki/Parabolic/BidiscGrowth.lean) define the exact punctured-bidisc quantifiers `BidiscGrowthBoundAtZero` and `HasBidiscHolomorphicFactorAtZero`, prove monomial factorization examples, arbitrary-axis update invariance, and scalar/bidisc `|z|^{-1/2}` obstructions. The general analytic existence theorem for two variables and the parameterized one-variable lemma are still open and being worked by Ultramath. [RankOneBoundary.lean](Mochizuki/Parabolic/RankOneBoundary.lean) packages the single-variable result with the logarithmic connection: `rankOne_growth_lattice_iff` restates weighted growth as an explicit `z ^ latticeOrder α b` factor, and `rankOne_lattice_and_connection` combines that factor, the integer residue shift `B ↦ B - latticeOrder α b`, and the covariance `∇(z^m f) = z^m ∇_{B-m} f` on the modified lattice.
 
 ## Single-variable boundary lemma (Plan D, first item)
 
