@@ -408,3 +408,6 @@ example (z : ((Set.univ ∪ Set.univ : Set ℂ) : Set ℂ)) :
 
 #print axioms Mochizuki.parabolicBG_nonpos_of_chernWeil
 #print axioms Mochizuki.surfaceCurvature_zero_of_chernWeil_eq_zero
+
+#print axioms Mochizuki.logResidue_gauge
+#print axioms Mochizuki.logNabla_gauge

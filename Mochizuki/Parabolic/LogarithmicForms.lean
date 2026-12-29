@@ -58,4 +58,29 @@ theorem logForm_coordinate_change {B u : ℂ → ℂ} {z : ℂ}
   field_simp [simpleZeroCoord, hz, hu, hφ']
   exact mul_div_cancel_right₀ (B z) hφ'
 
+/-- Change of logarithmic connection coefficient under the holomorphic gauge
+`e ↦ g e`: `B ↦ B - z g'/g`. -/
+noncomputable def gaugeLogCoeff (B g : ℂ → ℂ) (z : ℂ) : ℂ :=
+  B z - z * deriv g z / g z
+
+/-- Residue invariance under a holomorphic gauge normalised to `g(0) ≠ 0`. -/
+theorem logResidue_gauge {B g : ℂ → ℂ} (hg0 : g 0 ≠ 0) :
+    logResidue (gaugeLogCoeff B g) = logResidue B := by
+  unfold logResidue gaugeLogCoeff
+  field_simp [hg0]
+  ring
+
+/-- Gauge covariance of the one-variable logarithmic Leibniz operator. -/
+theorem logNabla_gauge {B g s : ℂ → ℂ} {z : ℂ}
+    (hz : z ≠ 0) (hg : DifferentiableAt ℂ g z) (hg0 : g z ≠ 0) (hs : DifferentiableAt ℂ s z) :
+    logNabla (gaugeLogCoeff B g) s z =
+      (g z)⁻¹ * logNabla B (fun w => g w * s w) z := by
+  unfold logNabla gaugeLogCoeff
+  rw [show deriv (fun w : ℂ => g w * s w) z = deriv g z * s z + g z * deriv s z from by
+    change deriv (g * s) z = _
+    rw [deriv_mul hg hs]]
+  field_simp [hg0, hz]
+  ring
+
+
 end Mochizuki
