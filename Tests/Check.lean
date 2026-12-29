@@ -899,3 +899,39 @@ example : (projLineMonomialSection 2 ⟨0, by omega⟩).1 ∈
 #print axioms Mochizuki.projLineSections_one_eq_originCartier
 #print axioms Mochizuki.projLineMonomialSection_mem_cartier
 #print axioms Mochizuki.projLineLinearSection_mem_originCartier
+
+/-! Local algebraic SNC logarithmic residue sequence (Plan B.4). -/
+
+example : Mochizuki.Parabolic.LogResidueModel.evalPoly2 2 3
+    (Mochizuki.Parabolic.LogResidueModel.z + Mochizuki.Parabolic.LogResidueModel.w) = 5 := by
+  norm_num
+
+example : Mochizuki.Parabolic.LogResidueModel.residue
+    Mochizuki.Parabolic.LogResidueModel.sampleForm =
+    (Polynomial.C 1, Polynomial.C 2) :=
+  Mochizuki.Parabolic.LogResidueModel.sampleForm_residue
+
+example : Function.Injective Mochizuki.Parabolic.LogResidueModel.regularToLog ∧
+    (∀ a, Mochizuki.Parabolic.LogResidueModel.residue
+      (Mochizuki.Parabolic.LogResidueModel.regularToLog a) = 0) ∧
+    (∀ f, Mochizuki.Parabolic.LogResidueModel.residue f = 0 →
+      ∃ a, Mochizuki.Parabolic.LogResidueModel.regularToLog a = f) ∧
+    Function.Surjective Mochizuki.Parabolic.LogResidueModel.residue :=
+  Mochizuki.Parabolic.LogResidueModel.logResidueSequence_exact
+
+#print axioms Mochizuki.Parabolic.LogResidueModel.swapAlg
+#print axioms Mochizuki.Parabolic.LogResidueModel.swapAlg_swap
+#print axioms Mochizuki.Parabolic.LogResidueModel.residueZ
+#print axioms Mochizuki.Parabolic.LogResidueModel.residueW
+#print axioms Mochizuki.Parabolic.LogResidueModel.regularToLog
+#print axioms Mochizuki.Parabolic.LogResidueModel.logResidueSequence_exact
+#print axioms Mochizuki.Parabolic.LogResidueModel.regularToLogLinear
+#print axioms Mochizuki.Parabolic.LogResidueModel.residueLinear
+#print axioms Mochizuki.Parabolic.LogResidueModel.residueLinear_eq_zero_iff
+#print axioms Mochizuki.Parabolic.LogResidueModel.coordinateSwap_involutive
+#print axioms Mochizuki.Parabolic.LogResidueModel.coordinateSwap_regularToLog
+#print axioms Mochizuki.Parabolic.LogResidueModel.residue_coordinateSwap
+#print axioms Mochizuki.Parabolic.LogResidueModel.evalPoly2
+#print axioms Mochizuki.Parabolic.LogResidueModel.evalPoly2_swap
+#print axioms Mochizuki.Parabolic.LogResidueModel.originResidue_eq_logResidue2
+#print axioms Mochizuki.Parabolic.LogResidueModel.sampleForm_residue_ne_zero

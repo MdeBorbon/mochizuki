@@ -56,3 +56,4 @@ public import Mochizuki.Parabolic.MultiIndexLattice
 public import Mochizuki.Parabolic.CartierDivisor
 public import Mochizuki.Parabolic.GlobalCohomology
 public import Mochizuki.Parabolic.ProjectiveLineCartier
+public import Mochizuki.Parabolic.LogResidueModel
