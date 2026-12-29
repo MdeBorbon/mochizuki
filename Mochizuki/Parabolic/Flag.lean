@@ -34,7 +34,7 @@ theorem lower_le (F : Flag V) (t : ℝ) : F.lower t ≤ F.step t :=
   iSup_le fun _ => iSup_le fun hu => F.mono (le_of_lt hu)
 
 theorem le_lower (F : Flag V) {u t : ℝ} (hu : u < t) : F.step u ≤ F.lower t :=
-  le_iSup₂ u hu
+  le_iSup₂ (f := fun v (_ : v < t) => F.step v) u hu
 
 theorem lower_eq_of_not_mem (F : Flag V) {t : ℝ} (ht : t ∉ F.levels) :
     F.lower t = F.step t := by
