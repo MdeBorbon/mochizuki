@@ -25,7 +25,9 @@ New module [DoubleGrade.lean](Mochizuki/Parabolic/DoubleGrade.lean) provides `Fl
 `∑ t ∈ F.levels, finrank (F.Gr t) = finrank V` for finite-dimensional `V`.
 Tests cover the zero initial space, full initial/repeated-weight plane, two transverse flags, a nested pair, and three distinct lines in $\mathbb C^2$ with no common coordinate splitting. Axiom reports for `Flag.doubleGrComm` and `Flag.sum_gradedRank_levels` use only the three standard axioms.
 
-Remaining in Plan A: a general common-adapted-basis computation of `DoubleGr` (and its finite-family version, double rank additivity over pairs, and the general finite-family stratum statement) is not yet implemented.
+Remaining in Plan A: a finite-family version on a stratum and general double rank additivity over all weight pairs are not yet implemented.
+
+New module [AdaptedBasis.lean](Mochizuki/Parabolic/AdaptedBasis.lean) supplies the common-adapted-basis computation of double graded pieces: `Flag.IsAdaptedBasis`, `Flag.lower_eq_span_of_isAdaptedBasis`, `Flag.doubleStep_eq_span_of_isAdaptedBasis`, `Flag.doubleLower_eq_span_of_isAdaptedBasis`, `Flag.doubleGrEquivSpanExact`, `Flag.doubleRank_eq_finrank_adapted`, the general basis quotient lemma `basis_quotientSpanEquiv_spanDiff`, and `Flag.twoStep_isAdaptedBasis`. Tests instantiate the two-step flag on `ℂ²` with the standard basis.
 
 ## Single-variable boundary lemma (Plan D, first item)
 

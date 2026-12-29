@@ -193,3 +193,38 @@ example : HasHolomorphicFactorAtZero (fun z : ℂ => z) (1 / 2 : ℝ) := by
 
 #print axioms Mochizuki.growthBoundAtZero_update_zero
 #print axioms Mochizuki.hasHolomorphicFactorAtZero_update_zero
+
+/-! Adapted-basis tests (Plan A). -/
+
+noncomputable abbrev checkTwoBasis : Module.Basis (Fin 2) ℂ V2 := Module.Basis.finTwoProd ℂ
+
+noncomputable example {a : ℝ} (ha : 0 < a) :
+    (Flag.twoStep (Submodule.span ℂ (checkTwoBasis '' ({0} : Set (Fin 2)))) a ha).IsAdaptedBasis
+      checkTwoBasis
+      (fun i => if i ∈ ({0} : Set (Fin 2)) then 0 else a) :=
+  Flag.twoStep_isAdaptedBasis checkTwoBasis _ ha
+
+noncomputable example {a : ℝ} (ha : 0 < a) :
+    (Flag.twoStep (Submodule.span ℂ (checkTwoBasis '' ({0} : Set (Fin 2)))) a ha).DoubleGr
+      (Flag.twoStep (Submodule.span ℂ (checkTwoBasis '' ({1} : Set (Fin 2)))) a ha) 0 a ≃ₗ[ℂ]
+      Submodule.span ℂ (checkTwoBasis '' {i : Fin 2 |
+        (if i ∈ ({0} : Set (Fin 2)) then (0 : ℝ) else a) = 0 ∧
+          (if i ∈ ({1} : Set (Fin 2)) then (0 : ℝ) else a) = a}) :=
+  Flag.doubleGrEquivSpanExact _ _ checkTwoBasis _ _
+    (Flag.twoStep_isAdaptedBasis checkTwoBasis _ ha)
+    (Flag.twoStep_isAdaptedBasis checkTwoBasis _ ha) 0 a
+
+noncomputable example {a : ℝ} (ha : 0 < a) :
+    Module.finrank ℂ
+        ((Flag.twoStep (Submodule.span ℂ (checkTwoBasis '' ({0} : Set (Fin 2)))) a ha).DoubleGr
+          (Flag.twoStep (Submodule.span ℂ (checkTwoBasis '' ({1} : Set (Fin 2)))) a ha) 0 a) =
+      Module.finrank ℂ (Submodule.span ℂ (checkTwoBasis '' {i : Fin 2 |
+        (if i ∈ ({0} : Set (Fin 2)) then (0 : ℝ) else a) = 0 ∧
+          (if i ∈ ({1} : Set (Fin 2)) then (0 : ℝ) else a) = a})) :=
+  Flag.doubleRank_eq_finrank_adapted _ _ checkTwoBasis _ _
+    (Flag.twoStep_isAdaptedBasis checkTwoBasis _ ha)
+    (Flag.twoStep_isAdaptedBasis checkTwoBasis _ ha) 0 a
+
+#print axioms Mochizuki.basis_quotientSpanEquiv_spanDiff
+#print axioms Mochizuki.Flag.doubleGrEquivSpanExact
+#print axioms Mochizuki.Flag.doubleRank_eq_finrank_adapted
