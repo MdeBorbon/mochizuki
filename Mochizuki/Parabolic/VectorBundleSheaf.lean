@@ -229,6 +229,54 @@ noncomputable def scalar (r : ℕ) (g : E → ℂ) (hg : DifferentiableOn ℂ g 
       exact mul_inv_cancel₀ (hunit x hx)
     rw [hvec, Matrix.diagonal_one]
 
+/-- Diagonal holomorphic frame change with independent nonzero units on the
+diagonal. -/
+noncomputable def diagonal {r : ℕ} {U : Set E}
+    (g : Fin r → E → ℂ) (hg : ∀ i, DifferentiableOn ℂ (g i) U)
+    (hunit : ∀ i, ∀ x ∈ U, g i x ≠ 0) : MatrixFrameChange r U where
+  G i j := if i = j then g i else 0
+  Ginv i j := if i = j then (g i)⁻¹ else 0
+  holo_G i j := by
+    by_cases h : i = j
+    · subst h
+      simpa using hg i
+    · simp [h]
+  holo_Ginv i j := by
+    by_cases h : i = j
+    · subst h
+      simpa [Pi.inv_apply] using (hg i).inv (hunit i)
+    · simp [h]
+  left_inv := by
+    intro x hx
+    have hG : matrixAt (fun i j => if i = j then g i else (0 : E → ℂ)) x =
+        Matrix.diagonal (fun i : Fin r => g i x) := by
+      ext a b
+      by_cases h : a = b <;> simp [matrixAt, Matrix.diagonal, h]
+    have hGinv : matrixAt (fun i j => if i = j then (g i)⁻¹ else
+        (0 : E → ℂ)) x = Matrix.diagonal (fun i : Fin r => (g i x)⁻¹) := by
+      ext a b
+      by_cases h : a = b <;> simp [matrixAt, Matrix.diagonal, h, Pi.inv_apply]
+    rw [hGinv, hG, Matrix.diagonal_mul_diagonal]
+    have hvec : (fun i : Fin r => (g i x)⁻¹ * g i x) = fun _ => (1 : ℂ) := by
+      funext i
+      exact inv_mul_cancel₀ (hunit i x hx)
+    rw [hvec, Matrix.diagonal_one]
+  right_inv := by
+    intro x hx
+    have hG : matrixAt (fun i j => if i = j then g i else (0 : E → ℂ)) x =
+        Matrix.diagonal (fun i : Fin r => g i x) := by
+      ext a b
+      by_cases h : a = b <;> simp [matrixAt, Matrix.diagonal, h]
+    have hGinv : matrixAt (fun i j => if i = j then (g i)⁻¹ else
+        (0 : E → ℂ)) x = Matrix.diagonal (fun i : Fin r => (g i x)⁻¹) := by
+      ext a b
+      by_cases h : a = b <;> simp [matrixAt, Matrix.diagonal, h, Pi.inv_apply]
+    rw [hG, hGinv, Matrix.diagonal_mul_diagonal]
+    have hvec : (fun i : Fin r => g i x * (g i x)⁻¹) = fun _ => (1 : ℂ) := by
+      funext i
+      exact mul_inv_cancel₀ (hunit i x hx)
+    rw [hvec, Matrix.diagonal_one]
+
 /-- The cocycle law for composed higher-rank frame changes. -/
 theorem toLinearEquiv_trans (G K : MatrixFrameChange r U) :
     (G.toLinearEquiv).trans (K.toLinearEquiv) =

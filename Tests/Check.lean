@@ -597,6 +597,7 @@ end VectorBundleChecks
 #print axioms Mochizuki.MatrixFrameChange.scalar
 #print axioms Mochizuki.MatrixFrameChange.toLinearEquiv_apply
 #print axioms Mochizuki.MatrixFrameChange.toLinearEquiv_trans
+#print axioms Mochizuki.MatrixFrameChange.diagonal
 
 /-! Finite-coordinate monomial algebra and factor iteration (Plan D). -/
 
