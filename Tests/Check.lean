@@ -557,3 +557,14 @@ end FlagChernChecks
 #print axioms Mochizuki.growthFiberwise_badFunction
 #print axioms Mochizuki.not_growthCompactUniform_badFunction
 #print axioms Mochizuki.growthCompactUniform_test_param_mul
+
+/-! Two-coordinate logarithmic connection lattice shifts (Plan B/D). -/
+
+#print axioms Mochizuki.partialZ1
+#print axioms Mochizuki.partialZ2
+#print axioms Mochizuki.logNablaFirst_zpow_mul_zpow
+#print axioms Mochizuki.logNablaSecond_zpow_mul_zpow
+#print axioms Mochizuki.logNablaPair_zpow_mul_zpow
+#print axioms Mochizuki.logNablaFirst_zpow_mul_one
+#print axioms Mochizuki.logNablaSecond_zpow_one
+#print axioms Mochizuki.logResiduePair_shift
