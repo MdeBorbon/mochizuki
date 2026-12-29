@@ -189,6 +189,48 @@ connection). -/
     0 < rankOneMetric a z :=
   Real.rpow_pos_of_pos (Complex.normSq_pos.mpr hz) _
 
+/-- The holomorphic Leibniz operator `∇ = d - Ω` in one complex coordinate,
+acting on local holomorphic functions by `s ↦ s' - Ω s`. -/
+noncomputable def leibnizOperator (Ω s : ℂ → ℂ) : ℂ → ℂ :=
+  fun z => deriv s z - Ω z * s z
+
+theorem leibnizOperator_add {Ω s t : ℂ → ℂ} {z : ℂ}
+    (hs : DifferentiableAt ℂ s z) (ht : DifferentiableAt ℂ t z) :
+    leibnizOperator Ω (fun w => s w + t w) z =
+      leibnizOperator Ω s z + leibnizOperator Ω t z := by
+  unfold leibnizOperator
+  rw [deriv_fun_add hs ht]
+  ring
+
+theorem leibnizOperator_smul (c : ℂ) (Ω s : ℂ → ℂ) (z : ℂ) :
+    leibnizOperator Ω (fun w => c * s w) z = c * leibnizOperator Ω s z := by
+  unfold leibnizOperator
+  rw [deriv_const_mul_field c]
+  ring
+
+theorem leibnizOperator_mul {Ω φ s : ℂ → ℂ} {z : ℂ}
+    (hφ : DifferentiableAt ℂ φ z) (hs : DifferentiableAt ℂ s z) :
+    leibnizOperator Ω (fun w => φ w * s w) z =
+      deriv φ z * s z + φ z * leibnizOperator Ω s z := by
+  unfold leibnizOperator
+  change deriv (φ * s) z - Ω z * (φ z * s z) = _
+  rw [deriv_mul hφ hs]
+  ring
+
+/-- The Chern connection operator of a Hermitian line metric in a holomorphic
+frame. -/
+noncomputable def chernLeibniz (h : ℂ → ℝ) : (ℂ → ℂ) → ℂ → ℂ :=
+  leibnizOperator (chernCoeff h)
+
+/-- The rank-one frame `e = 1` for the metric `|z|^{-2a}` satisfies
+`∇ e = -(a/z) e`, matching the boundary sign convention. -/
+theorem chernLeibniz_rankOne_frame {a : ℝ} {z : ℂ} (hz : z ≠ 0) :
+    chernLeibniz (rankOneMetric a) (fun _ => 1) z = -(a : ℂ) / z := by
+  unfold chernLeibniz leibnizOperator
+  simp [chernCoeff_rankOneMetric hz]
+  ring
+
+
 end
 
 end Mochizuki

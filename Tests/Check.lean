@@ -378,3 +378,6 @@ example (z : ((Set.univ ∪ Set.univ : Set ℂ) : Set ℂ)) :
 
 #print axioms Mochizuki.lineFrameChange
 #print axioms Mochizuki.lineFrameChange_trans
+
+#print axioms Mochizuki.leibnizOperator_mul
+#print axioms Mochizuki.chernLeibniz_rankOne_frame
