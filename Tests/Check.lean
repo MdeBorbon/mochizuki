@@ -645,3 +645,12 @@ end VectorBundleChecks
 #print axioms Mochizuki.projLineMonomialSection_zero_ne
 #print axioms Mochizuki.projLineLinearSectionMap
 #print axioms Mochizuki.projLineLinearSectionMap_injective
+
+/-! Induced flags on submodules and quotients (Plan C). -/
+
+#print axioms Mochizuki.Flag.comapSubmodule
+#print axioms Mochizuki.Flag.quotient
+#print axioms Mochizuki.Flag.quotient_lower
+#print axioms Mochizuki.Flag.comapSubmodule_lower_le
+#print axioms Mochizuki.Flag.comapSubmodule_step_map
+#print axioms Mochizuki.Flag.twoStep_comapSubmodule_levels
