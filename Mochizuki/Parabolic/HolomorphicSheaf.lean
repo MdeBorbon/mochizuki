@@ -165,4 +165,96 @@ theorem eq_holomorphicGlue_on {U V : Set E} (hU : IsOpen U) (hV : IsOpen V)
   · rw [hwV ⟨z.1, hzV⟩]
     exact (holomorphicGlue_apply_of_mem_right hU hV s t hst hzV).symm
 
+/-- Multiplication by a holomorphic nowhere-zero function `g` on `U` defines a
+linear automorphism of the holomorphic sections of a trivial holomorphic line.
+This is the local change-of-frame action on sections. -/
+noncomputable def lineFrameChange {U : Set E} (g : E → ℂ)
+    (hg : DifferentiableOn ℂ g U) (hunit : ∀ x ∈ U, g x ≠ 0) :
+    holomorphicSections (F := ℂ) U ≃ₗ[ℂ] holomorphicSections (F := ℂ) U := by
+  let gInv : E → ℂ := fun x => (g x)⁻¹
+  have hginv : DifferentiableOn ℂ gInv U := hg.inv hunit
+  have hunitInv : ∀ x ∈ U, gInv x ≠ 0 := by
+    intro x hx
+    exact inv_ne_zero (hunit x hx)
+  let fwd : holomorphicSections (F := ℂ) U →ₗ[ℂ] holomorphicSections (F := ℂ) U :=
+    { toFun := fun f =>
+        ⟨fun z : U => g z.1 * f.1 z,
+          by
+            rcases f.2 with ⟨Fext, hF, hFe⟩
+            refine ⟨fun x => g x * Fext x, hg.mul hF, ?_⟩
+            intro z
+            simp [hFe z]⟩
+      map_add' := by
+        intro f₁ f₂
+        apply Subtype.ext
+        funext z
+        simp [mul_add]
+      map_smul' := by
+        intro c f
+        apply Subtype.ext
+        funext z
+        simp [mul_left_comm] }
+  let bwd : holomorphicSections (F := ℂ) U →ₗ[ℂ] holomorphicSections (F := ℂ) U :=
+    { toFun := fun f =>
+        ⟨fun z : U => gInv z.1 * f.1 z,
+          by
+            rcases f.2 with ⟨Fext, hF, hFe⟩
+            refine ⟨fun x => gInv x * Fext x, hginv.mul hF, ?_⟩
+            intro z
+            simp [hFe z]⟩
+      map_add' := by
+        intro f₁ f₂
+        apply Subtype.ext
+        funext z
+        simp [mul_add]
+      map_smul' := by
+        intro c f
+        apply Subtype.ext
+        funext z
+        simp [mul_left_comm] }
+  refine LinearEquiv.ofLinearMap fwd bwd ?_ ?_
+  · apply LinearMap.ext
+    intro f
+    apply Subtype.ext
+    funext z
+    simp only [LinearMap.comp_apply, fwd, bwd, LinearMap.coe_mk, AddHom.coe_mk]
+    rw [← mul_assoc]
+    have hz : g z.1 * gInv z.1 = 1 := by
+      simp [gInv, mul_inv_cancel₀ (hunit z.1 z.2)]
+    rw [hz, one_mul]
+    rfl
+  · apply LinearMap.ext
+    intro f
+    apply Subtype.ext
+    funext z
+    simp only [LinearMap.comp_apply, fwd, bwd, LinearMap.coe_mk, AddHom.coe_mk]
+    rw [← mul_assoc]
+    have hz : gInv z.1 * g z.1 = 1 := by
+      simp [gInv, inv_mul_cancel₀ (hunit z.1 z.2)]
+    rw [hz, one_mul]
+    rfl
+
+@[simp] theorem lineFrameChange_apply {U : Set E} (g : E → ℂ)
+    (hg : DifferentiableOn ℂ g U) (hunit : ∀ x ∈ U, g x ≠ 0)
+    (f : holomorphicSections (F := ℂ) U) (z : U) :
+    (lineFrameChange g hg hunit f).1 z = g z.1 * f.1 z := rfl
+
+@[simp] theorem lineFrameChange_symm_apply {U : Set E} (g : E → ℂ)
+    (hg : DifferentiableOn ℂ g U) (hunit : ∀ x ∈ U, g x ≠ 0)
+    (f : holomorphicSections (F := ℂ) U) (z : U) :
+    ((lineFrameChange g hg hunit).symm f).1 z = (g z.1)⁻¹ * f.1 z := rfl
+
+/-- The cocycle law for composing two rank-one frame changes. -/
+theorem lineFrameChange_trans {U : Set E} {g k : E → ℂ}
+    (hg : DifferentiableOn ℂ g U) (hk : DifferentiableOn ℂ k U)
+    (hg0 : ∀ x ∈ U, g x ≠ 0) (hk0 : ∀ x ∈ U, k x ≠ 0) :
+    (lineFrameChange g hg hg0).trans (lineFrameChange k hk hk0) =
+      lineFrameChange (fun x => k x * g x) (hk.mul hg) (fun x hx => mul_ne_zero (hk0 x hx) (hg0 x hx)) := by
+  apply LinearEquiv.ext
+  intro f
+  apply Subtype.ext
+  funext z
+  simp [LinearEquiv.trans_apply, mul_assoc]
+
+
 end Mochizuki

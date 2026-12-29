@@ -374,3 +374,7 @@ example (z : ((Set.univ ∪ Set.univ : Set ℂ) : Set ℂ)) :
 
 #print axioms Mochizuki.holomorphicGlue
 #print axioms Mochizuki.eq_holomorphicGlue_on
+
+
+#print axioms Mochizuki.lineFrameChange
+#print axioms Mochizuki.lineFrameChange_trans
