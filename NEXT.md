@@ -25,11 +25,22 @@ New module [DoubleGrade.lean](Mochizuki/Parabolic/DoubleGrade.lean) provides `Fl
 `∑ t ∈ F.levels, finrank (F.Gr t) = finrank V` for finite-dimensional `V`.
 Tests cover the zero initial space, full initial/repeated-weight plane, two transverse flags, a nested pair, and three distinct lines in $\mathbb C^2$ with no common coordinate splitting. Axiom reports for `Flag.doubleGrComm` and `Flag.sum_gradedRank_levels` use only the three standard axioms.
 
-Remaining in Plan A: a general common-adapted-basis computation of `DoubleGr` (and its finite-family version, double rank additivity over pairs, and the general finite-family stratum statement) is not yet implemented. The single-variable punctured-disc removable-singularity/factorization lemma is in progress with the Ultramath swarm and has not yet been integrated or verified in the repository.
+Remaining in Plan A: a general common-adapted-basis computation of `DoubleGr` (and its finite-family version, double rank additivity over pairs, and the general finite-family stratum statement) is not yet implemented.
+
+## Single-variable boundary lemma (Plan D, first item)
+
+The Ultramath swarm produced a complete sorry-free proof, independently re-elaborated and accepted, now integrated in [Removable.lean](Mochizuki/Parabolic/Removable.lean):
+
+* `HolomorphicOnPuncturedAtZero`, `GrowthBoundAtZero`, `LittleOGrowthBoundAtZero`, `HasAnalyticFactorAtZero`, `HasHolomorphicFactorAtZero` (punctured holomorphy, quantified big-O and little-o growth, analytic and explicit-ball factor formulations; no condition on `f 0`).
+* `growthBound_iff_hasHolomorphicFactor`: for arbitrary real `q`, growth bounds at all `ε > 0` imply a holomorphic factor `g` on a full ball with `f z = z ^ (⌈q⌉ : ℤ) * g z` on the punctured ball, and conversely. The forward direction sets `ε₀ = (q - ⌈q⌉ + 1)/2` and applies Mathlib's little-o removable-singularity theorem to `z ^ (-⌈q⌉) * f`, correctly avoiding any false boundedness claim at integer `q`.
+* `growthBoundAtZero_iff_littleOGrowthBoundAtZero`: equivalence of the quantified big-O and little-o families.
+* `hasHolomorphicFactor_iff_hasAnalyticFactor`, `growthBound_iff_hasAnalyticFactor`, `holomorphicOnPuncturedAtZero_zpow`, `growthBoundAtZero_zpow_of_le`, `hasHolomorphicFactorAtZero_zpow_intCast`, `growthBoundAtZero_update_zero`, and `hasHolomorphicFactorAtZero_update_zero`.
+
+The build and `scripts/check.sh` pass; axioms for the main equivalences and update tests contain only `propext`, `Classical.choice`, `Quot.sound`. Tests cover `q = 1, 0, -1, -2, 1/2`, forward directions at `-2` and `1/2`, and changing `f 0`.
 
 ## First assignment
 
-The first four items are complete. Item 5 is in progress.
+All five items are complete: graded maps, two-step graded-action equivalence, the matrix/negative tests, and the single-variable boundary lemma.
 
 
 ## Independent tasks if several workers are available

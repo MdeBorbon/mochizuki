@@ -168,3 +168,28 @@ noncomputable example {a : ℝ} (ha : 0 < a) :
 
 #print axioms Mochizuki.Flag.doubleGrComm
 #print axioms Mochizuki.Flag.sum_gradedRank_levels
+
+/-! Scalar removable-singularity/factorization checks (Plan D). -/
+
+example : GrowthBoundAtZero (fun z : ℂ => z ^ (-2 : ℤ)) (-2) := by
+  simpa using growthBoundAtZero_zpow_of_le (n := -2) (q := -2) (by norm_num)
+
+example : GrowthBoundAtZero (fun z : ℂ => z) (1 / 2 : ℝ) := by
+  simpa using growthBoundAtZero_zpow_of_le (n := 1) (q := 1 / 2) (by norm_num)
+
+#print axioms Mochizuki.growthBound_iff_hasHolomorphicFactor
+#print axioms Mochizuki.growthBoundAtZero_iff_littleOGrowthBoundAtZero
+
+example : HasHolomorphicFactorAtZero (fun z : ℂ => z ^ (-2 : ℤ)) (-2) :=
+  (growthBound_iff_hasHolomorphicFactor (holomorphicOnPuncturedAtZero_zpow (-2))).mp
+    (growthBoundAtZero_zpow_of_le (n := -2) (q := -2) (by norm_num))
+
+example : HasHolomorphicFactorAtZero (fun z : ℂ => z) (1 / 2 : ℝ) := by
+  have hgb : GrowthBoundAtZero (fun z : ℂ => z) (1 / 2) := by
+    simpa using growthBoundAtZero_zpow_of_le (n := 1) (q := 1 / 2) (by norm_num)
+  have hf : HolomorphicOnPuncturedAtZero (fun z : ℂ => z) :=
+    Filter.Eventually.of_forall fun _ => differentiableAt_id
+  exact (growthBound_iff_hasHolomorphicFactor hf).mp hgb
+
+#print axioms Mochizuki.growthBoundAtZero_update_zero
+#print axioms Mochizuki.hasHolomorphicFactorAtZero_update_zero
