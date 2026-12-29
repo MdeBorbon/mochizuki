@@ -619,3 +619,13 @@ end VectorBundleChecks
 #print axioms Mochizuki.growthBoundAtZero_of_holomorphicOnBall_of_nonpos
 #print axioms Mochizuki.weightedSectionGrowth_inter_holomorphic_iff
 #print axioms Mochizuki.weightedSectionGrowth_inter_holomorphic_exponent
+
+/-! Two-coordinate logarithmic forms and SNC residue invariance (Plan B). -/
+
+#print axioms Mochizuki.sncUnitMap
+#print axioms Mochizuki.unitPullbackFirst_origin
+#print axioms Mochizuki.unitPullbackSecond_origin
+#print axioms Mochizuki.logResidue2_unitPullback
+#print axioms Mochizuki.scalePullback_residue
+#print axioms Mochizuki.scalePullback_differentiable
+#print axioms Mochizuki.unitPullback_differentiable
