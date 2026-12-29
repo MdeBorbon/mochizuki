@@ -669,3 +669,11 @@ end VectorBundleChecks
 #print axioms Mochizuki.PrimitiveUnitaryForm.conjugate
 #print axioms Mochizuki.PrimitiveUnitaryForm.pointwiseNormSq_conjugate
 #print axioms Mochizuki.PrimitiveUnitaryForm.traceTopCoeff_conjugate
+
+/-! Zero Higgs graded residues (Plan E algebraic core). -/
+
+#print axioms Mochizuki.HasEigenbasis
+#print axioms Mochizuki.hasEigenbasis_zero
+#print axioms Mochizuki.Flag.preserves_zero
+#print axioms Mochizuki.Flag.gradedMap_zero
+#print axioms Mochizuki.Flag.zeroHiggs_gradedResidue_hasEigenbasis
