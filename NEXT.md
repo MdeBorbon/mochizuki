@@ -10,15 +10,21 @@
 
 No geometric existence assumption is declared in this package. Both principal theorems are open. The status of PaperLib and Tau Ceti is source inspection only.
 
+## Session progress (flag graded maps)
+
+The build was reproduced on the committed Lean 4.37 toolchain after fetching the v4.37 mathlib cache. `bash scripts/check.sh` passes. New module [GradedMap.lean](Mochizuki/Parabolic/GradedMap.lean) provides:
+
+* `Flag.Preserves` and `Flag.Preserves.lower`: invariance of every step implies invariance of every strictly lower step.
+* `Flag.grMk`, `Flag.gradedMap` and `Flag.gradedMap_mk`: the induced endomorphism on the existing quotient `Flag.Gr t`, via `Submodule.mapQ` on the restricted map of `Flag.step t`.
+* `Flag.gradedAction_iff_gradedMap` and `Flag.GradedAction.preservesFlag`: for a preserving map, the graded action is equivalent to all induced graded maps being scalar multiplication by the level; a graded action supplies preservation.
+* `Flag.twoStep_gradedAction_iff`: for `0 < a`, the graded action of `Flag.twoStep T a` is equivalent to `TwoStepResidue T (a : ℂ)`.
+
+The new `#print axioms` reports in [Tests/Check.lean](Tests/Check.lean) for `Flag.gradedAction_iff_gradedMap` and `Flag.twoStep_gradedAction_iff` depend only on `propext`, `Classical.choice`, and `Quot.sound`. Matrix tests in the same file check on $\mathbb C^2$ with initial line $\ker(\mathrm{snd})$ that the matrix with columns $(0,0)$ and $(u,a)$ (for $a>0$) induces the graded action and has kernel the initial line and trace $a$, independently of $u$; a matrix with nonzero first column is rejected.
+
 ## First assignment
 
-1. Read `AGENTS.md`, [Targets](docs/Targets.md) and the current source. Reproduce the checks.
-2. In `Mochizuki/Parabolic/GradedMap.lean` define `Flag.Preserves F A` by invariance of every step. Prove preservation of `F.lower t` using a comap or an induction on the supremum. Restrict `A` to `F.step t` and use `Submodule.mapQ` to construct `Flag.gradedMap` on the existing quotient `F.Gr t`.
-3. Prove `Flag.gradedMap_mk`, and for a preserving map prove
-   `F.GradedAction A ↔ ∀ t : ℝ, F.gradedMap A h t = (t : ℂ) • LinearMap.id`.
-   Use the image of representatives and the kernel of `mkQ`. Show separately that `GradedAction` supplies `Preserves`. No choice of splitting should be needed.
-4. Prove `Flag.twoStep_gradedAction_iff` for $a>0$. The forward implication already exists. For the reverse, check levels $0$ and $a$, and apply `lower_eq_of_not_mem` with preservation elsewhere. Add the matrix and negative tests in [Plan A](docs/Plan.md). Import the module, inspect dependencies, build, checkpoint and continue.
-5. Next take the single-variable removable-singularity lemma in [Plan D](docs/Plan.md). For every real $q$ and holomorphic $f$ on a punctured disc, prove the equivalence of $|f(z)|=O(|z|^{q-\epsilon})$ for every positive $\epsilon$ and a holomorphic factorization $f=z^{\lceil q\rceil}g$ near zero. Use the little-o shortcut there. Cover positive, zero and negative orders. Keep the value at zero unconstrained on the punctured side.
+The first four items are complete. Item 5 is in progress: the single-variable punctured-disc removable-singularity/factorization lemma is being developed with the Ultramath swarm and has not yet been integrated or verified in the repository.
+
 
 ## Independent tasks if several workers are available
 
