@@ -1245,3 +1245,37 @@ example : MeasureTheory.LocallyIntegrable
 
 #print axioms Mochizuki.integrableOn_ball_productInitialMetric_of_lt_one
 #print axioms Mochizuki.locallyIntegrable_productInitialMetric_of_lt_one
+
+/-! Saturated submodules via quotient torsion-freeness (Plan B/C algebraic layer). -/
+
+example : (Mochizuki.Parabolic.PolynomialSaturationExample.twistedDiagonal).saturation =
+    Mochizuki.Parabolic.PolynomialSaturationExample.diagonal :=
+  Mochizuki.Parabolic.PolynomialSaturationExample.saturation_twistedDiagonal
+
+example : ¬ Mochizuki.Parabolic.PolynomialSaturationExample.twistedDiagonal.IsSaturated :=
+  Mochizuki.Parabolic.PolynomialSaturationExample.twistedDiagonal_not_isSaturated
+
+example : (Submodule.saturation (Mochizuki.Parabolic.PolynomialSaturationExample.twistedDiagonal)).IsSaturated :=
+  Submodule.saturation_isSaturated _
+
+#print axioms Submodule.IsSaturated
+#print axioms Submodule.saturation
+#print axioms Submodule.isSaturated_iff_quotient_torsionFree
+#print axioms Submodule.saturation_isSaturated
+#print axioms Submodule.quotientSaturation_isTorsionFree
+#print axioms Submodule.saturation_le
+#print axioms Submodule.IsSaturated.inf
+#print axioms Submodule.quotientToSaturated_surjective
+#print axioms Submodule.ker_quotientToSaturated_eq_torsion
+#print axioms Mochizuki.Parabolic.Flag.isSaturated_comapSubmodule_step
+#print axioms Mochizuki.Parabolic.FilteredFibreModel.isSaturated_induced_step
+#print axioms Mochizuki.Parabolic.Submodule.isSaturated_of_field
+#print axioms Mochizuki.Parabolic.degree_le_saturation_of_add_torsion
+#print axioms Mochizuki.Parabolic.degree_lt_saturation_of_add_torsion
+#print axioms Mochizuki.Parabolic.PolynomialSaturationExample.saturation_twistedDiagonal
+#print axioms Mochizuki.Parabolic.PolynomialSaturationExample.twistedDiagonal_lt_diagonal
+#print axioms Mochizuki.Parabolic.PolynomialSaturationExample.diagonalClass_mem_ker_quotientToSaturated
+#print axioms Mochizuki.Parabolic.PolynomialSaturationExample.quotient_twistedDiagonalSaturation_torsionFree
+#print axioms Mochizuki.Parabolic.PolynomialSaturationExample.diagonalQuotientEquiv
+#print axioms Mochizuki.Parabolic.positiveWeightPlane_induced_coordinateLine_steps_saturated
+#print axioms Mochizuki.Parabolic.positiveWeightPlane_saturated_coordinateLine_degree_neg

@@ -69,3 +69,4 @@ public import Mochizuki.Parabolic.BlowupCharts
 public import Mochizuki.Parabolic.BlowupCurves
 public import Mochizuki.Parabolic.BlowupRamification
 public import Mochizuki.Parabolic.SingularIntegrability
+public import Mochizuki.Parabolic.SaturatedSubmodule
