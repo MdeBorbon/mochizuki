@@ -40,4 +40,5 @@ public import Mochizuki.Parabolic.RankOneBoundary
 public import Mochizuki.Parabolic.GluingFactor
 public import Mochizuki.Parabolic.GrowthQuantifiers
 public import Mochizuki.Parabolic.CoordinateIteration
+public import Mochizuki.Parabolic.MultiVariableRemovable
 public import Mochizuki.Parabolic.MultiIndexLattice

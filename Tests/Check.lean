@@ -695,3 +695,11 @@ end VectorBundleChecks
 #print axioms Mochizuki.twoChartBundleSections
 #print axioms Mochizuki.twoChartBundleSections_transition
 #print axioms Mochizuki.twoChartBundleSections_trivial
+
+/-! Multi-variable removable singularity and punctured-bidisc factorization (Plan D). -/
+
+#print axioms Mochizuki.exists_holomorphic_factor_on_ball_of_one_bound
+#print axioms Mochizuki.differentiableOn_doubleCauchyTransform
+#print axioms Mochizuki.doubleCauchyTransform_eq_of_scalar_formulas
+#print axioms Mochizuki.exists_joint_factor_mixed
+#print axioms Mochizuki.exists_joint_factor_punctured_bidisc
