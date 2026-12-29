@@ -685,3 +685,12 @@ end VectorBundleChecks
 #print axioms Mochizuki.growthBoundAtZero_one_of_differentiableAt_zero_eq_zero
 #print axioms Mochizuki.logResidue_zero_iff_factor_holomorphic
 #print axioms Mochizuki.logResidue_form_zero_iff_factor_holomorphic
+
+/-! Two-chart vector bundle section transition model (Plan B). -/
+
+#print axioms Mochizuki.MatrixFrameChange.identity
+#print axioms Mochizuki.MatrixFrameChange.matrixAt_identity
+#print axioms Mochizuki.MatrixFrameChange.toLinearEquiv_identity_apply
+#print axioms Mochizuki.twoChartBundleSections
+#print axioms Mochizuki.twoChartBundleSections_transition
+#print axioms Mochizuki.twoChartBundleSections_trivial
