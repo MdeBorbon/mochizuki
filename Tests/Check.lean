@@ -679,3 +679,9 @@ end VectorBundleChecks
 #print axioms Mochizuki.Flag.preserves_zero
 #print axioms Mochizuki.Flag.gradedMap_zero
 #print axioms Mochizuki.Flag.zeroHiggs_gradedResidue_hasEigenbasis
+
+/-! Rank-one residue sequence exactness (Plan B). -/
+
+#print axioms Mochizuki.growthBoundAtZero_one_of_differentiableAt_zero_eq_zero
+#print axioms Mochizuki.logResidue_zero_iff_factor_holomorphic
+#print axioms Mochizuki.logResidue_form_zero_iff_factor_holomorphic
