@@ -287,3 +287,7 @@ noncomputable example {a : ℝ} (ha : 0 < a) :
 
 #print axioms Mochizuki.Flag.multiGrEquivSpanExact
 #print axioms Mochizuki.Flag.multiLower_eq_span_of_isAdaptedBasis
+
+/-! Measure-theoretic zero-energy rigidity (Plan F). -/
+
+#print axioms Mochizuki.continuousOn_eq_zero_of_setIntegral_eq_zero
