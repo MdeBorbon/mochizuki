@@ -1,0 +1,27 @@
+name: Lean
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: "false"
+          use-mathlib-cache: "false"
+          build: "false"
+      - name: Fetch imported mathlib modules
+        run: lake exe cache get Mochizuki.lean
+      - name: Build and inspect proof dependencies
+        run: bash scripts/check.sh
