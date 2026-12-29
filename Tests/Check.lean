@@ -411,3 +411,11 @@ example (z : ((Set.univ ∪ Set.univ : Set ℂ) : Set ℂ)) :
 
 #print axioms Mochizuki.logResidue_gauge
 #print axioms Mochizuki.logNabla_gauge
+
+
+/-! Punctured bidisc growth and factorization statements. -/
+
+#print axioms Mochizuki.MultiVariableTests.bidiscGrowthBoundAtZero_zpow_mul_zpow
+#print axioms Mochizuki.MultiVariableTests.hasBidiscHolomorphicFactorAtZero_zpow_mul_zpow
+#print axioms Mochizuki.MultiVariableTests.negative_monomial_arbitrary_axes
+#print axioms Mochizuki.MultiVariableTests.not_hasBidiscHolomorphicFactorAtZero_normRpowCounterexample
