@@ -1,12 +1,16 @@
-import Mathlib.LinearAlgebra.Quotient.Basic
-import Mathlib.LinearAlgebra.Trace
-import Mathlib.LinearAlgebra.Dimension.DivisionRing
+module
+
+public import Mathlib.LinearAlgebra.Quotient.Basic
+public import Mathlib.LinearAlgebra.Trace
+public import Mathlib.LinearAlgebra.Dimension.DivisionRing
 
 /-!
 The fibrewise linear algebra behind de Borbon–Panov, *Polyhedral Kähler
 metrics on CPⁿ*, Definition 5.1 and Lemma 5.14. We take the coefficient
 of Ω in ∇ = d − Ω. No splitting or diagonalizability is assumed.
 -/
+
+@[expose] public section
 
 namespace Mochizuki
 

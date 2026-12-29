@@ -1,11 +1,15 @@
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Tactic.Linarith
 
 /-!
 One-coordinate order arithmetic in a unitary eigenframe. The analytic
 claim that growth sheaves have these orders is a separate theorem.
 -/
+
+@[expose] public section
 
 namespace Mochizuki
 

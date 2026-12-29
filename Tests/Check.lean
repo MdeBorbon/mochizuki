@@ -1,3 +1,5 @@
+module
+
 import Mochizuki
 
 open Mochizuki
@@ -7,9 +9,10 @@ example : latticeOrder 0 1 = -1 := by
   norm_num
 
 example : max 0 (latticeOrder 0 1) = 0 := by
-  rw [fixedOrder zero_lt_one zero_le_one, if_pos zero_le_one]
+  rw [fixedOrder zero_lt_one zero_le_one, ite_eq_left zero_le_one]
 
 #print axioms Mochizuki.TwoStepResidue.hyperplane
 #print axioms Mochizuki.TwoStepResidue.quadratic
 #print axioms Mochizuki.shiftedResidue_mem
 #print axioms Mochizuki.fixedOrder
+#print axioms Mochizuki.Flag.hyperplane_residue

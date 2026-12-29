@@ -1,2 +1,5 @@
-import Mochizuki.Parabolic.LatticeOrder
-import Mochizuki.Parabolic.Residue
+module
+
+public import Mochizuki.Parabolic.LatticeOrder
+public import Mochizuki.Parabolic.Residue
+public import Mochizuki.Parabolic.Flag
