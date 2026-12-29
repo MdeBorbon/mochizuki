@@ -727,3 +727,8 @@ end VectorBundleChecks
 
 #print axioms Mochizuki.exists_localFactorAt_of_growthLocallyUniformStrong
 #print axioms Mochizuki.exists_uniform_factor_on_compact
+
+/-! Parameterized intersection with the original holomorphic extension. -/
+
+#print axioms Mochizuki.uniformPuncturedGrowth_of_holomorphicOnBall_of_nonpos
+#print axioms Mochizuki.uniformPuncturedGrowth_inter_holomorphic_iff
