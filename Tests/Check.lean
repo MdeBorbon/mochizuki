@@ -790,3 +790,17 @@ end VectorBundleChecks
 #print axioms Mochizuki.chernCoeffSecond_productInitialMetric
 #print axioms Mochizuki.smoothChernCurvature_productInitialMetric
 #print axioms Mochizuki.bidiscWeightedSectionGrowth_iff_factor_initialNorm
+
+/-! Plan E Simpson zero-Higgs output interface. -/
+
+#print axioms Mochizuki.MutualNormBound.growth_iff
+#print axioms Mochizuki.metricWeightedGrowth_iff_of_mutualMetricBound
+#print axioms Mochizuki.sqrt_rankOneMetric
+#print axioms Mochizuki.weightedSectionGrowth_iff_of_mutualNormBound_rankOneMetric
+#print axioms Mochizuki.L2Estimate.eq_zero_on_of_bound_eq_zero
+#print axioms Mochizuki.SimpsonIntegralIdentities.fullSquare_normalized_eq
+#print axioms Mochizuki.ZeroHiggsSimpsonOutput.contraction_eq_zero_of_trace_eq_zero
+#print axioms Mochizuki.conformalFactor_eq_one_of_posDef
+#print axioms Mochizuki.metricWeightedGrowth_iff_of_simpsonExistence
+#print axioms Mochizuki.flatZeroHiggsSimpsonOutput
+#print axioms Mochizuki.flatZeroHiggsSimpsonExistence

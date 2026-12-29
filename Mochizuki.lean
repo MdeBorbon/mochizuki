@@ -6,6 +6,7 @@ public import Mochizuki.Parabolic.Flag
 public import Mochizuki.Parabolic.FlagSubquotient
 public import Mochizuki.Parabolic.GradedMap
 public import Mochizuki.Parabolic.ZeroHiggsResidue
+public import Mochizuki.Parabolic.SimpsonZeroHiggs
 public import Mochizuki.Parabolic.Prop61Parameters
 public import Mochizuki.Parabolic.Prop61Examples
 public import Mochizuki.Parabolic.DoubleGrade
