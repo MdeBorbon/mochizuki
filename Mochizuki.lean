@@ -21,3 +21,4 @@ public import Mochizuki.Parabolic.ChernRankAdapter
 public import Mochizuki.Parabolic.SurfaceEnergyIntegral
 public import Mochizuki.Parabolic.HolomorphicSheaf
 public import Mochizuki.Parabolic.StabilityArithmetic
+public import Mochizuki.Parabolic.LogConnectionLattice

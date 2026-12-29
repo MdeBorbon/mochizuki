@@ -386,3 +386,12 @@ example (z : ((Set.univ ∪ Set.univ : Set ℂ) : Set ℂ)) :
 #print axioms Mochizuki.Parabolic.parabolicSlope_lt_zero_iff
 #print axioms Mochizuki.Parabolic.CohomologyArithmeticInterface.parabolicDegree_eq_zero_of_C_eq_zero
 #print axioms Mochizuki.Parabolic.strictSlopeInequality_iff_degree_neg_at_C_zero
+
+
+/-! One-variable logarithmic connection lattice shift. -/
+
+#print axioms Mochizuki.logNabla_zpow_mul
+#print axioms Mochizuki.logNabla_add
+#print axioms Mochizuki.logNabla_smul
+#print axioms Mochizuki.logResidue_shift
+#print axioms Mochizuki.differentiableAt_logCoeff_sub_iff
