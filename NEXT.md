@@ -25,7 +25,9 @@ New module [DoubleGrade.lean](Mochizuki/Parabolic/DoubleGrade.lean) provides `Fl
 `∑ t ∈ F.levels, finrank (F.Gr t) = finrank V` for finite-dimensional `V`.
 Tests cover the zero initial space, full initial/repeated-weight plane, two transverse flags, a nested pair, and three distinct lines in $\mathbb C^2$ with no common coordinate splitting. Axiom reports for `Flag.doubleGrComm` and `Flag.sum_gradedRank_levels` use only the three standard axioms.
 
-Remaining in Plan A: general double rank additivity over all weight pairs is not yet implemented.
+Remaining in Plan A: monotonicity of `latticeOrder` under weight shifts is not separately packaged; the core fibre algebra, adapted-basis and rank-additivity items are complete.
+
+New modules [ChernData.lean](Mochizuki/Parabolic/ChernData.lean) and [RankCombinatorics.lean](Mochizuki/Parabolic/RankCombinatorics.lean) implement the finite parabolic Chern arithmetic and double-rank combinatorics: typed real carriers `H2`/`H4`, `Cup`, `Eval4`, finite `ChernDatum`, the exact formulas `ChernDatum.C` and `ChernDatum.B`, ordered/unordered pair equivalence, `IntersectionProductLaw`, the rank-one line regression `lineDatum_B_eq_half_C_sq`, direct-sum additivity, unweighted reduction, concrete nonzero models, and the double-rank inclusion-exclusion/row-column-total decompositions `Flag.sum_doubleRank_right`, `Flag.sum_doubleRank_left`, `Flag.sum_doubleRank_total`. Axioms are standard only. A compatibility field relating `r` and `r2` to actual flags should be added when these data are instantiated geometrically.
 
 New module [MultiGrade.lean](Mochizuki/Parabolic/MultiGrade.lean) generalizes the double grade to any finite-family index: `Flag.multiStep`, `Flag.multiOtherStep`, `Flag.multiPieceLower`, `Flag.multiLower`, `Flag.MultiGr`, and `Flag.multiGrEquivSpanExact` identify the multi-graded piece in a common adapted basis with the span of basis vectors carrying the exact multiweight; `Flag.multiRank_eq_finrank_adapted` records the rank corollary. This covers the finite-family stratum statement of Plan A item 2.
 

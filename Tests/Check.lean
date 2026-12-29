@@ -291,3 +291,15 @@ noncomputable example {a : ℝ} (ha : 0 < a) :
 /-! Measure-theoretic zero-energy rigidity (Plan F). -/
 
 #print axioms Mochizuki.continuousOn_eq_zero_of_setIntegral_eq_zero
+
+/-! Parabolic Chern-data and rank combinatorics checks (Plan C / Plan A). -/
+
+#print axioms Mochizuki.Parabolic.ChernDatum.orderedPairClassSum_eq_two_smul_unordered
+#print axioms Mochizuki.Parabolic.ChernDatum.B_of_unweighted
+#print axioms Mochizuki.Parabolic.ChernDatum.C_directSum
+#print axioms Mochizuki.Parabolic.ChernDatum.B_directSum
+#print axioms Mochizuki.Parabolic.lineDatum_B_eq_half_C_sq
+#print axioms Mochizuki.Parabolic.concreteInterface_evalB
+#print axioms Mochizuki.Flag.sum_doubleRank_right
+#print axioms Mochizuki.Flag.sum_doubleRank_total
+#print axioms Mochizuki.orderedPairCoeff_eq_two_mul_unordered
