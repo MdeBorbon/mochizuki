@@ -1,6 +1,7 @@
 module
 
 public import Mochizuki.Parabolic.Flag
+public import Mochizuki.Parabolic.DoubleGrade
 public import Mathlib.LinearAlgebra.Quotient.Basic
 
 /-!
@@ -116,5 +117,80 @@ theorem twoStep_comapSubmodule_levels {T : Submodule ℂ V} {a : ℝ} (ha : 0 < 
     ((Flag.twoStep T a ha).comapSubmodule S).levels = {0, a} := rfl
 
 end Flag
+
+
+section FiniteDimensional
+
+variable [FiniteDimensional ℂ V]
+
+/-- Dimension formula for the image of a submodule under the quotient map:
+`dim(image(P)) = dim(P) - dim(P ∩ S)`. -/
+theorem finrank_map_mkQ_add_finrank_inf (S P : Submodule ℂ V) :
+    Module.finrank ℂ ↥(P.map (Submodule.mkQ S)) +
+        Module.finrank ℂ ↥(P ⊓ S) =
+      Module.finrank ℂ ↥P := by
+  let π : P →ₗ[ℂ] V ⧸ S := (Submodule.mkQ S).comp P.subtype
+  have hrange : π.range = P.map (Submodule.mkQ S) := by
+    ext x
+    constructor
+    · rintro ⟨y, hy⟩
+      refine ⟨y.1, y.2, ?_⟩
+      simpa [π] using hy
+    · rintro ⟨y, hyP, rfl⟩
+      exact ⟨⟨y, hyP⟩, by simp [π]⟩
+  have hker_eq : LinearMap.ker π = (P ⊓ S).comap P.subtype := by
+    ext y
+    rw [LinearMap.mem_ker, Submodule.mem_comap]
+    constructor
+    · intro hy
+      have hyS : (y : V) ∈ S := by
+        have hmem : (y : V) ∈ (Submodule.mkQ S).ker := by
+          simpa [π] using hy
+        simpa [Submodule.ker_mkQ] using hmem
+      exact ⟨y.2, hyS⟩
+    · intro hy
+      have hmem : (y : V) ∈ (Submodule.mkQ S).ker := by
+        simpa [Submodule.ker_mkQ] using hy.2
+      have hzero : (Submodule.mkQ S) (y : V) = 0 := by
+        simpa [LinearMap.mem_ker] using hmem
+      simpa [π] using hzero
+  have hker : Module.finrank ℂ ↥(LinearMap.ker π) = Module.finrank ℂ ↥(P ⊓ S) := by
+    rw [hker_eq]
+    exact LinearEquiv.finrank_eq
+      (Submodule.comapSubtypeEquivOfLe (inf_le_left : P ⊓ S ≤ P))
+  have h := LinearMap.finrank_range_add_finrank_ker π
+  rw [hrange, hker] at h
+  exact h
+
+/-- Graded rank of the quotient flag expressed through the image dimensions of
+its step and lower step. -/
+theorem quotient_gradedRank_eq_sub (F : Flag V) (S : Submodule ℂ V) (t : ℝ) :
+    Flag.gradedRank (F.quotient S) t =
+      Module.finrank ℂ ↥((F.step t).map (Submodule.mkQ S)) -
+        Module.finrank ℂ ↥((F.lower t).map (Submodule.mkQ S)) := by
+  have h := Flag.gradedRank_add_finrank_lower (F.quotient S) t
+  have hlow : Module.finrank ℂ ↥((F.quotient S).lower t) =
+      Module.finrank ℂ ↥((F.lower t).map (Submodule.mkQ S)) := by
+    rw [Flag.quotient_lower]
+  change Module.finrank ℂ ((F.quotient S).Gr t) =
+    Module.finrank ℂ ↥((F.quotient S).step t) -
+      Module.finrank ℂ ↥((F.lower t).map (Submodule.mkQ S))
+  omega
+
+/-- Quotient graded rank decreases by the rank of the intersection with `S`
+at the step and lower step:
+`r_quot(t) = (dim(F_t) - dim(F_t∩S)) - (dim(F_<t) - dim(F_<t∩S))`. -/
+theorem quotient_gradedRank_eq (F : Flag V) (S : Submodule ℂ V) (t : ℝ) :
+    Flag.gradedRank (F.quotient S) t =
+      (Module.finrank ℂ ↥(F.step t) -
+          Module.finrank ℂ ↥((F.step t) ⊓ S)) -
+        (Module.finrank ℂ ↥(F.lower t) -
+          Module.finrank ℂ ↥((F.lower t) ⊓ S)) := by
+  rw [quotient_gradedRank_eq_sub]
+  have hs := finrank_map_mkQ_add_finrank_inf S (F.step t)
+  have hl := finrank_map_mkQ_add_finrank_inf S (F.lower t)
+  omega
+
+end FiniteDimensional
 
 end Mochizuki

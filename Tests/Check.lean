@@ -654,3 +654,6 @@ end VectorBundleChecks
 #print axioms Mochizuki.Flag.comapSubmodule_lower_le
 #print axioms Mochizuki.Flag.comapSubmodule_step_map
 #print axioms Mochizuki.Flag.twoStep_comapSubmodule_levels
+#print axioms Mochizuki.finrank_map_mkQ_add_finrank_inf
+#print axioms Mochizuki.quotient_gradedRank_eq_sub
+#print axioms Mochizuki.quotient_gradedRank_eq
