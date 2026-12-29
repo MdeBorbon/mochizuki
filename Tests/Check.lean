@@ -1028,3 +1028,56 @@ example : p2FlagChernDatum.B p2Cup = (1 / 72 : ℝ) := p2FlagChernDatum_B
 #print axioms Mochizuki.Parabolic.ExplicitCohomology.p2FlagChernDatum_orderedPairClassSum
 #print axioms Mochizuki.Parabolic.ExplicitCohomology.p2FlagChernDatum_B
 #print axioms Mochizuki.Parabolic.ExplicitCohomology.p2FlagChernDatum_B_eq_half_C_sq
+
+/-! Saturated submodules and line-subbundle degree on P¹ (Plan C.2). -/
+
+example : Mochizuki.Parabolic.Saturated.saturation
+    (Mochizuki.Parabolic.Saturated.line Polynomial.X 0) =
+    Mochizuki.Parabolic.Saturated.line 1 0 :=
+  Mochizuki.Parabolic.Saturated.saturation_line_X_zero
+
+example : Mochizuki.Parabolic.Saturated.saturation
+    (Mochizuki.Parabolic.Saturated.line Polynomial.X (Polynomial.X ^ 2)) =
+    Mochizuki.Parabolic.Saturated.line 1 Polynomial.X :=
+  Mochizuki.Parabolic.Saturated.saturation_line_X_X2
+
+example : Mochizuki.Parabolic.Saturated.lineDegree
+    (1 : Polynomial ℂ) (Polynomial.X ^ 2) = -2 := by
+  simp [Mochizuki.Parabolic.Saturated.lineDegree, Mochizuki.Parabolic.Saturated.maxDeg]
+
+example : Mochizuki.Parabolic.Saturated.fibreLineOneX2At0_inducedDegree =
+    Mochizuki.Parabolic.Saturated.fibreLineOneX2At0_inducedDegree := rfl
+
+#print axioms Mochizuki.Parabolic.Saturated.IsSaturated
+#print axioms Mochizuki.Parabolic.Saturated.saturation
+#print axioms Mochizuki.Parabolic.Saturated.saturation_idem
+#print axioms Mochizuki.Parabolic.Saturated.isSaturated_saturation
+#print axioms Mochizuki.Parabolic.Saturated.saturation_eq_self_iff_torsionFree_quotient
+#print axioms Mochizuki.Parabolic.Saturated.quotient_saturation_isTorsionFree
+#print axioms Mochizuki.Parabolic.Saturated.isSaturated_ker
+#print axioms Mochizuki.Parabolic.Saturated.SaturatedFiltration.induced
+#print axioms Mochizuki.Parabolic.Saturated.ker_bezoutMap_eq_line
+#print axioms Mochizuki.Parabolic.Saturated.isSaturated_line_of_bezout
+#print axioms Mochizuki.Parabolic.Saturated.saturation_line_X_X2
+#print axioms Mochizuki.Parabolic.Saturated.fibreAt_line_finrank
+#print axioms Mochizuki.Parabolic.Saturated.fibre_rank_jump_line_X_X2
+#print axioms Mochizuki.Parabolic.Saturated.line_one_zero_inf_line_one_X
+#print axioms Mochizuki.Parabolic.Saturated.fibreAt_zero_line_one_zero_eq_line_one_X
+#print axioms Mochizuki.Parabolic.Saturated.maxDeg
+#print axioms Mochizuki.Parabolic.Saturated.lineDegree
+#print axioms Mochizuki.Parabolic.Saturated.lineDegree_add_quotientLineDegree
+#print axioms Mochizuki.Parabolic.Saturated.lineDegree_smul
+#print axioms Mochizuki.Parabolic.Saturated.saturation_line_mul_of_bezout
+#print axioms Mochizuki.Parabolic.Saturated.lineDegree_saturation_change
+#print axioms Mochizuki.Parabolic.Saturated.maxDeg_gl2
+#print axioms Mochizuki.Parabolic.Saturated.lineDegree_gl2
+#print axioms Mochizuki.Parabolic.Saturated.maxDeg_reflect_of_bezout
+#print axioms Mochizuki.Parabolic.Saturated.lineDegree_reflect_of_bezout
+#print axioms Mochizuki.Parabolic.Saturated.reflect_laurent_transition
+#print axioms Mochizuki.Parabolic.Saturated.pointParabolicModel
+#print axioms Mochizuki.Parabolic.Saturated.pointParabolicModel_induced_fibreLine_correction
+#print axioms Mochizuki.Parabolic.Saturated.pointParabolicModel_quotient_fibreLine_correction
+#print axioms Mochizuki.Parabolic.Saturated.fibreLine_parabolicDegree_add
+#print axioms Mochizuki.Parabolic.Saturated.fibreLineOneX2At0_inducedDegree
+#print axioms Mochizuki.Parabolic.Saturated.fibreLineOneX2At0_quotientDegree
+#print axioms Mochizuki.Parabolic.Saturated.concrete_parabolicDegree_add

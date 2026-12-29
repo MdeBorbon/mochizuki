@@ -59,3 +59,6 @@ public import Mochizuki.Parabolic.ProjectiveLineCartier
 public import Mochizuki.Parabolic.LogResidueModel
 public import Mochizuki.Parabolic.RankTwoChart
 public import Mochizuki.Parabolic.ExplicitCohomology
+public import Mochizuki.Parabolic.SaturatedSubsheaf
+public import Mochizuki.Parabolic.LineSubbundleDegree
+public import Mochizuki.Parabolic.ParabolicComparison
