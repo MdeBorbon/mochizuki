@@ -52,5 +52,26 @@ theorem fixedOrder {α t : ℝ} (ha : α < 1) (ht : 0 ≤ t) :
         constructor <;> linarith
       rw [he, max_eq_right zero_le_one]
 
+
+theorem latticeOrder_mono_left (α₁ α₂ b : ℝ) (h : α₁ ≤ α₂) :
+    latticeOrder α₁ b ≤ latticeOrder α₂ b := by
+  unfold latticeOrder
+  exact Int.ceil_le_ceil (by linarith)
+
+theorem latticeOrder_antitone_right (α b₁ b₂ : ℝ) (h : b₁ ≤ b₂) :
+    latticeOrder α b₂ ≤ latticeOrder α b₁ := by
+  unfold latticeOrder
+  exact Int.ceil_le_ceil (by linarith)
+
+theorem latticeOrder_shift (α b : ℝ) (m : ℤ) :
+    latticeOrder α (b + (m : ℝ)) = latticeOrder α b - m := by
+  unfold latticeOrder
+  rw [show α - (b + (m : ℝ)) = (α - b) - (m : ℝ) by ring]
+  exact Int.ceil_sub_intCast (α - b) m
+
+theorem latticeOrder_zero_iff_mem_Ioc_one (α c : ℝ) :
+    latticeOrder α c = 0 ↔ α ∈ Set.Ioc (c - 1) c :=
+  latticeOrder_zero_iff α c
+
 end
 end Mochizuki

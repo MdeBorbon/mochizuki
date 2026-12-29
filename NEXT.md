@@ -25,7 +25,7 @@ New module [DoubleGrade.lean](Mochizuki/Parabolic/DoubleGrade.lean) provides `Fl
 `∑ t ∈ F.levels, finrank (F.Gr t) = finrank V` for finite-dimensional `V`.
 Tests cover the zero initial space, full initial/repeated-weight plane, two transverse flags, a nested pair, and three distinct lines in $\mathbb C^2$ with no common coordinate splitting. Axiom reports for `Flag.doubleGrComm` and `Flag.sum_gradedRank_levels` use only the three standard axioms.
 
-Remaining in Plan A: monotonicity of `latticeOrder` under weight shifts is not separately packaged; the core fibre algebra, adapted-basis and rank-additivity items are complete.
+Plan A is complete at the fibre/algebra level: `LatticeOrder` now also has `latticeOrder_mono_left`, `latticeOrder_antitone_right`, and the arbitrary-integer `latticeOrder_shift` law.
 
 New module [ChernRankAdapter.lean](Mochizuki/Parabolic/ChernRankAdapter.lean) bridges actual flags to class-valued finite rank inputs: `Flag.prod` on product fibres, componentwise lower/double filtrations, off-support vanishing of graded/double ranks, product additivity of `gradedRank`/`doubleRank`, and `weightedRankSum`/`weightedSqRankSum` with finite-support enlargement and product additivity, plus rank-one/two-jump regressions.
 

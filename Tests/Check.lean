@@ -349,3 +349,8 @@ example : chernCoeff (fun _ : ℂ => (1 : ℝ)) Complex.I = 0 := by
 
 #print axioms Mochizuki.primitiveForm_eq_zero_of_integral_energy_eq_zero
 #print axioms Mochizuki.primitiveForm_traceTopCoeff_eq_zero_of_integral_energy_eq_zero
+
+
+#print axioms Mochizuki.latticeOrder_mono_left
+#print axioms Mochizuki.latticeOrder_antitone_right
+#print axioms Mochizuki.latticeOrder_shift
