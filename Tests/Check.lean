@@ -1279,3 +1279,38 @@ example : (Submodule.saturation (Mochizuki.Parabolic.PolynomialSaturationExample
 #print axioms Mochizuki.Parabolic.PolynomialSaturationExample.diagonalQuotientEquiv
 #print axioms Mochizuki.Parabolic.positiveWeightPlane_induced_coordinateLine_steps_saturated
 #print axioms Mochizuki.Parabolic.positiveWeightPlane_saturated_coordinateLine_degree_neg
+
+/-! Global sections of O(m) on the two-chart projective line (Plan B). -/
+
+example : Module.finrank ℂ (Mochizuki.projLineSections 1) = 2 :=
+  Mochizuki.projLineSections_finrank_nat 1
+
+example : Module.finrank ℂ (Mochizuki.projLineSections 3) = 4 :=
+  Mochizuki.projLineSections_finrank_nat 3
+
+example (s : Mochizuki.projLineSections (-1)) : s = 0 :=
+  Mochizuki.projLineSections_eq_zero_of_neg (by norm_num) s
+
+example (m : ℕ) (j : Fin (m + 1)) :
+    Mochizuki.projLinePolynomialToSection m
+      (Mochizuki.projLineMonomialPolynomial m j) =
+      Mochizuki.projLineMonomialSection m j :=
+  Mochizuki.projLinePolynomialToSection_monomial m j
+
+#print axioms Mochizuki.projLinePolynomialSpace
+#print axioms Mochizuki.projLine_eval_reflect_overlap
+#print axioms Mochizuki.projLinePolynomialToSection
+#print axioms Mochizuki.projLinePolynomialSectionMap
+#print axioms Mochizuki.projLinePolynomialSectionMap_injective
+#print axioms Mochizuki.projLineSections_first_isBigO
+#print axioms Mochizuki.projLinePolynomialSectionMap_surjective
+#print axioms Mochizuki.projLinePolynomialSpaceEquivSections
+#print axioms Mochizuki.tendsto_zpow_cobounded_zero_of_neg
+#print axioms Mochizuki.projLineSections_eq_zero_of_neg
+#print axioms Mochizuki.projLineSections_subsingleton_of_neg
+#print axioms Mochizuki.projLineSections_finrank_of_neg
+#print axioms Mochizuki.projLinePolynomialSpaceEquivCoeff
+#print axioms Mochizuki.projLinePolynomialSpace_finrank
+#print axioms Mochizuki.projLineSections_finrank_nat
+#print axioms Mochizuki.projLinePolynomialToSection_monomial
+#print axioms Mochizuki.projLinePolynomialCoeffMap_monomial
