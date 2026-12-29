@@ -64,3 +64,4 @@ public import Mochizuki.Parabolic.LineSubbundleDegree
 public import Mochizuki.Parabolic.ParabolicComparison
 public import Mochizuki.Parabolic.SncLogCotangent
 public import Mochizuki.Parabolic.SncLogAnalytic
+public import Mochizuki.Parabolic.SingularMetricGluing

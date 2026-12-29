@@ -1136,3 +1136,30 @@ example : (Mochizuki.sncLogMatrix (Mochizuki.sncShearUnit 1)
 #print axioms Mochizuki.det_sncLogMatrix_shear
 #print axioms Mochizuki.sncShearFrameChangeInv
 #print axioms Mochizuki.sncShearSectionEquiv_symm_eq
+
+/-! Two-chart singular Hermitian metrics for O(m) on the projective line (Plan E/G). -/
+
+example : Mochizuki.TwoChartLineMetric.singular 2 (1 / 2) =
+    Mochizuki.TwoChartLineMetric.singular 2 (1 / 2) := rfl
+
+example : (Mochizuki.TwoChartLineMetric.singular 2 (1 / 2)).pos1 (by norm_num : (1 : ℂ) ≠ 0) =
+    (Mochizuki.TwoChartLineMetric.singular 2 (1 / 2)).pos1 (by norm_num : (1 : ℂ) ≠ 0) := rfl
+
+#print axioms Mochizuki.TwoChartLineMetric
+#print axioms Mochizuki.TwoChartLineMetric.pos1
+#print axioms Mochizuki.TwoChartLineMetric.one
+#print axioms Mochizuki.TwoChartLineMetric.mul
+#print axioms Mochizuki.TwoChartLineMetric.singular
+#print axioms Mochizuki.TwoChartLineMetric.singular_weight_sum
+#print axioms Mochizuki.sectionNormSq_chart_independent
+#print axioms Mochizuki.singularChernCoeff0
+#print axioms Mochizuki.singularChernCoeff1
+#print axioms Mochizuki.chernCoeff_singular_h0
+#print axioms Mochizuki.chernCoeff_singular_h1
+#print axioms Mochizuki.deriv_frameTransition_div
+#print axioms Mochizuki.singularConnection_overlap_pullback
+#print axioms Mochizuki.singularCurvature0_eq_zero
+#print axioms Mochizuki.singularCurvature1_eq_zero
+#print axioms Mochizuki.singular_mul_singular_h0
+#print axioms Mochizuki.singular_mul_singular_h1
+#print axioms Mochizuki.singular_mul_singular_off
