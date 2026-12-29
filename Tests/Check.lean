@@ -381,3 +381,8 @@ example (z : ((Set.univ ∪ Set.univ : Set ℂ) : Set ℂ)) :
 
 #print axioms Mochizuki.leibnizOperator_mul
 #print axioms Mochizuki.chernLeibniz_rankOne_frame
+
+
+#print axioms Mochizuki.Parabolic.parabolicSlope_lt_zero_iff
+#print axioms Mochizuki.Parabolic.CohomologyArithmeticInterface.parabolicDegree_eq_zero_of_C_eq_zero
+#print axioms Mochizuki.Parabolic.strictSlopeInequality_iff_degree_neg_at_C_zero
