@@ -1,5 +1,20 @@
 # Next proof session
 
+## Current verified status (latest checkpoint)
+
+The latest pushed commit before starting the Plan E block is `09ad0ef2921c6044d8c3e22e80c36fda4d45e443` (with the subsequent NEXT.md update committed immediately after). The Lean 4.37 build and `bash scripts/check.sh` pass. All audited declarations in [Tests/Check.lean](Tests/Check.lean) report only `propext`, `Classical.choice`, and `Quot.sound`, with no `sorry`, custom axioms, or hidden assumptions.
+
+Verified at this checkpoint:
+
+* Plan A fibre algebra, ranks, adapted-basis and multi-grade APIs are complete.
+* Plan C finite parabolic Chern arithmetic, flag-rank adapters, flag sub/quotient exact-rank decompositions, and slope arithmetic are proved at the finite/fibre level.
+* Plan D rank-one single-variable and two-variable analytic boundary theorems are proved and integrated: [Removable.lean](Mochizuki/Parabolic/Removable.lean), [MultiVariableRemovable.lean](Mochizuki/Parabolic/MultiVariableRemovable.lean), [TwoVariableBoundaryBridge.lean](Mochizuki/Parabolic/TwoVariableBoundaryBridge.lean), [BidiscWeightedLattice.lean](Mochizuki/Parabolic/BidiscWeightedLattice.lean), [TwoComponentBoundary.lean](Mochizuki/Parabolic/TwoComponentBoundary.lean), [ParametricLatticeIntersection.lean](Mochizuki/Parabolic/ParametricLatticeIntersection.lean), and the compact-parameter gluing synthesis [ParameterizedRemovableCompact.lean](Mochizuki/Parabolic/ParameterizedRemovableCompact.lean).
+* Plan B chart-level sheaf, rank-one/matrix frame transitions, two-chart bundle sections, projective-line section model, SNC logarithmic-form pullbacks, two-component logarithmic connection shifts, and residue exactness are proved locally. No genuine projective SNC variety, global cohomology realization, or rank-`r` Chern connection model exists yet.
+* Plan F pointwise primitive curvature identity, unitary invariances, measure-theoretic zero-energy rigidity, and the conditional `SurfaceBG` reductions are proved. The unconditional Chern–Weil comparison and manifold integration are still open, as is Plan E.
+* Plan E currently has only the finite-dimensional zero-Higgs graded-residue algebra in [ZeroHiggsResidue.lean](Mochizuki/Parabolic/ZeroHiggsResidue.lean); M06 Proposition 6.1 analytic existence on a surface has not been formalized.
+
+Both principal target theorems over geometric objects remain open. PaperLib/TauCeti remains an isolated experiment only.
+
 ## Verified starting point
 
 [GitHub Actions run 52505135395](https://github.com/MdeBorbon/mochizuki/actions/runs/52505135395) checked the Lean sources at [335bd5b](https://github.com/MdeBorbon/mochizuki/commit/335bd5bc15c4b07e4e210be225945bba628e4ef6). All three modules built. The five axiom reports in [Tests/Check.lean](Tests/Check.lean) contained only `propext`, `Classical.choice` and `Quot.sound`.
@@ -82,6 +97,8 @@ All five items are complete: graded maps, two-step graded-action equivalence, th
 The isolated PaperLib v4.37.0 experiment succeeded in `.scratch/paperlib-test`: `lake exe cache get` restored TauCeti/PaperLib artifacts and `lake build PaperLib.Geometry.ComplexGeometricAnalysis.SlopeStability.HermitianEinstein` completed. Source inspection confirms the Hermitian–Einstein definitions live in `TauCeti.IsBundleChernConnection`, `TauCeti.IsHermitianEinsteinMetric`, and `TauCeti.AdmitsHermitianEinsteinMetric`, with no extra axioms in the inspected files. The dependency has not been added to the root project or CI because the current root cache command does not fetch TauCeti/PaperLib artifacts and CI has a 45-minute timeout; adopt it only together with a tested cache/CI update and a concrete consuming module.
 
 ## Next executable tasks
+
+Current immediate focus (Plan E): formalize the zero-Higgs specialization of Mochizuki Proposition 6.1 with explicit analytic interfaces, starting from the base metric/height growth and zero-Higgs semisimplicity inputs already isolated in `ZeroHiggsResidue.lean`, while keeping every unproved analytic theorem parameterized explicitly and documented.
 
 1. Build the local Plan B model in several variables: logarithmic forms `Ω¹_X(log D)`, its residue sequence, and a trivial Hermitian line/connection compatibility check beyond the rank-one coefficient already in `ChernChart.lean`.
 2. Extend the punctured-disc factorization to a multilinear/product-polydisc growth lemma with holomorphic parameters, feeding the Plan D lattice theorem `P_b(h)` and the log-connection extension clauses of PK 5.1.
